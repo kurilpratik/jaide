@@ -1,90 +1,88 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { saveEnquiry, type EnquiryResult } from "./actions";
 import { contact, getStarted } from "./content";
 
-const field =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 outline-none transition focus:border-khaki-400 focus:ring-2 focus:ring-khaki-400/30 [&>option]:text-ink";
+const control =
+  "mt-1.5 block w-full rounded-xl border border-white/25 bg-black/25 px-4 text-base text-white outline-none transition-colors hover:border-white/50 focus:border-white [&>option]:text-ink";
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block text-sm font-medium text-white">
+      {label}
+      {children}
+    </label>
+  );
+}
+
+const messages: Record<EnquiryResult, string> = {
+  saved: "Enquiry received. We reply within one business day.",
+  invalid: "Please check your details and try again.",
+  failed: `We could not send your enquiry. Please try again or email ${contact.email}.`,
+};
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [result, setResult] = useState<EnquiryResult | null>(null);
+  const [pending, startTransition] = useTransition();
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const lines = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone") || "-"}`,
-      `Service: ${data.get("service")}`,
-      "",
-      `${data.get("message")}`,
-    ];
-    const subject = `Project enquiry — ${data.get("service")}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setSent(true);
+    if (pending) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    startTransition(async () => {
+      const outcome = await saveEnquiry(data).catch((): EnquiryResult => "failed");
+      setResult(outcome);
+      if (outcome === "saved") form.reset();
+    });
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3.5">
-      <div>
-        <label htmlFor="service" className="mb-2 block text-xs font-medium tracking-wide text-white/60">
-          Service you are interested in
-        </label>
-        <select id="service" name="service" required defaultValue="" className={field}>
-          <option value="" disabled>
-            Choose a service
-          </option>
-          {getStarted.services.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
+    <form onSubmit={onSubmit} aria-label="Get a free consultation" className="rounded-2xl bg-white/20 p-5 text-white md:p-6">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.25fr_auto] lg:items-end">
+        <Field label="Name">
+          <input name="name" required autoComplete="name" className={`${control} h-12`} />
+        </Field>
+        <Field label="Email">
+          <input name="email" type="email" required autoComplete="email" className={`${control} h-12`} />
+        </Field>
+        <Field label="Service">
+          <span className="relative block">
+            <select name="service" required defaultValue="" className={`${control} h-12 cursor-pointer appearance-none truncate pr-11`}>
+              <option value="" disabled>
+                Choose a service
+              </option>
+              {getStarted.services.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 16 16"
+              className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </span>
+        </Field>
+        <button
+          type="submit"
+          aria-disabled={pending}
+          className="h-12 cursor-pointer rounded-xl bg-terracotta-600 px-8 font-medium whitespace-nowrap text-white transition-colors hover:bg-terracotta-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:self-end"
+        >
+          {pending ? "Sending…" : "Send enquiry"}
+        </button>
       </div>
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <input name="name" required placeholder="Your name" aria-label="Your name" className={field} />
-        <input
-          name="email"
-          type="email"
-          required
-          placeholder="Business email"
-          aria-label="Business email"
-          className={field}
-        />
-      </div>
-
-      <input
-        name="phone"
-        type="tel"
-        placeholder="Phone number (with country code)"
-        aria-label="Phone number"
-        className={field}
-      />
-
-      <textarea
-        name="message"
-        required
-        rows={3}
-        placeholder="Briefly describe your project and goals (a few lines is plenty)"
-        aria-label="Project description"
-        className={`${field} resize-none`}
-      />
-
-      <label className="flex items-start gap-3 text-xs text-white/60">
-        <input type="checkbox" required className="mt-0.5 size-4 accent-terracotta-600" />
-        I agree to be contacted and accept the Privacy Policy and Terms.
-      </label>
-
-      <button
-        type="submit"
-        className="w-full rounded-full bg-terracotta-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-terracotta-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-khaki-400"
-      >
-        Get a Free Consultation
-      </button>
-      <p className="text-center text-xs text-white/50" aria-live="polite">
-        {sent ? "Your email app should open with the details filled in." : "We reply within one business day."}
+      <p aria-live="polite" className="mt-4 text-sm">
+        {result ? messages[result] : "We reply within one business day."}
       </p>
     </form>
   );

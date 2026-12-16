@@ -4,6 +4,13 @@
    Must match PIN_QUERY in work-gallery.tsx. */
 @custom-variant pin (@media (min-width: 1024px) and (min-height: 500px) and (prefers-reduced-motion: no-preference));
 
+/* The "One team" section also pins on phones and tablets, if the screen is tall enough for its text. */
+@custom-variant hold {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 500px) {
+    @slot;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #2a0a52;
@@ -42,6 +49,74 @@
 
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-barlow);
+
+  /* Hero copy coming up from below on page load. Stagger it with --rise-delay. */
+  --animate-rise: rise 1.5s cubic-bezier(0.3, 0.2, 0.1, 1) var(--rise-delay, 0s) backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8rem);
+    }
+  }
+
+  /* Project pages: the name is uncovered left to right behind an edge that leans like the buttons,
+     then the details settle in after it. */
+  --animate-slant-wipe: slant-wipe 0.9s cubic-bezier(0.35, 0.15, 0.15, 1) backwards;
+  --animate-settle: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rise-delay, 0s) backwards;
+
+  @keyframes slant-wipe {
+    from {
+      clip-path: polygon(-5% -10%, -5% -10%, calc(-5% - 0.3em) 125%, -5% 125%);
+    }
+    to {
+      clip-path: polygon(-5% -10%, calc(105% + 0.3em) -10%, 105% 125%, -5% 125%);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  /* Three stacked shots, 0.6s each, cut with no fade. Negative delays start each one partway
+     through the loop, so shot one is showing the moment you hover (0.02s clears the overlap). The extra 0.67% overlaps the
+     next shot slightly, so the tile never flashes through. */
+  --animate-work-shot: work-shot 1.8s step-end calc((var(--shot) - 3) * 0.6s - 0.02s) infinite;
+
+  @keyframes work-shot {
+    0% {
+      opacity: 1;
+    }
+    34%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* 0.8s of movement, then a 2.4s rest. The first run waits for the hero to land. Distances are in the icon's own SVG units. */
+  --animate-arrow-drop: arrow-drop 3.2s 2.6s infinite;
+
+  @keyframes arrow-drop {
+    0% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4);
+    }
+    12.5% {
+      transform: translateY(570px);
+      animation-timing-function: step-end;
+    }
+    12.51% {
+      transform: translateY(-570px);
+      animation-timing-function: cubic-bezier(0.16, 0.8, 0.3, 1);
+    }
+    25%,
+    100% {
+      transform: translateY(0);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -65,9 +140,31 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-::selection {
-  background: var(--color-khaki-400);
-  color: var(--color-ink);
+/* The phone on project pages slides up slightly against the desktop shot as you scroll past. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-drift {
+      animation: phone-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes phone-drift {
+  from {
+    transform: translateY(14%);
+  }
+  to {
+    transform: translateY(-8%);
+  }
+}
+
+/* Layered so selection: utilities can flip it on terracotta surfaces. */
+@layer base {
+  ::selection {
+    background: var(--color-terracotta-600);
+    color: #ffffff;
+  }
 }
 
 summary::-webkit-details-marker {
