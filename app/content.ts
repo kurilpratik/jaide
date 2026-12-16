@@ -8,13 +8,13 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Who we are", href: "#about" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Who we are", href: "/#about" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -42,49 +42,26 @@ export const clients = {
 };
 
 export const services = {
-  eyebrow: "What we do",
-  title: "Three outcomes. One in-house team.",
-  body: "Start with the result you need. We bring the right mix of design, marketing, automation and engineering.",
+  label: "What we do",
   items: [
     {
-      title: "Get more qualified enquiries",
-      body: "Websites and marketing built to turn visitors into conversations, not just traffic.",
-      points: [
-        "Fast, mobile-first websites with lead forms and WhatsApp built in",
-        "Branding, social and performance marketing from one team",
-      ],
-      cta: "Get more leads",
-      tag: "Websites · Marketing",
+      title: "Marketing",
+      body: "Give people a brand they recognise and a reason to get in touch.",
+      includes: ["Branding", "Design", "Social media", "Performance marketing", "Campaigns"],
     },
     {
-      title: "Automate lead handling",
-      body: "Reply instantly, qualify leads and hand over to your team, without chasing every message.",
-      points: [
-        "WhatsApp bots and AI assistants that answer 24/7",
-        "CRM that tracks every lead from first message to close",
-      ],
-      cta: "Automate follow-up",
-      tag: "WhatsApp & AI · CRM",
+      title: "Tech",
+      body: "The websites and systems your customers and team use every day.",
+      includes: ["Websites", "E-commerce", "Custom software", "CRM", "ERP"],
     },
     {
-      title: "Build software for your operations",
-      body: "Replace spreadsheets and scattered tools with one system shaped around how you work.",
-      points: [
-        "Custom software, ERP and CRM tailored to your workflow",
-        "Ready-made industry products you can customise",
-      ],
-      cta: "Streamline operations",
-      tag: "Custom software · Products",
+      title: "Business",
+      body: "Bring in more enquiries and reply while they are still interested.",
+      includes: ["Lead generation", "WhatsApp automation", "AI assistants", "Voice bots", "Ready-made industry software"],
     },
   ],
-  supportingTitle: "Supporting capabilities",
-  supporting: [
-    "Branding & design",
-    "E-commerce",
-    "ERP",
-    "Voice bots",
-    "Branding + development bundle",
-  ],
+  note: "One in-house team handles all three, so your brand, website and follow-up are planned together.",
+  cta: "Tell us what you need",
 };
 
 export const caseStudies = {
@@ -92,6 +69,7 @@ export const caseStudies = {
   title: "Real work for real businesses.",
   items: [
     {
+      slug: "someofriti",
       client: "someofriti",
       meta: "",
       tags: ["Portfolio Website", "Responsive Design"],
@@ -99,6 +77,7 @@ export const caseStudies = {
       href: "https://someofriti.com/",
     },
     {
+      slug: "eastbound-group",
       client: "Eastbound Group",
       meta: "India",
       tags: ["Travel Website", "Responsive Design"],
@@ -106,6 +85,7 @@ export const caseStudies = {
       href: "https://eastboundgroup.com/",
     },
     {
+      slug: "nestory",
       client: "Nestory Real Estate & Investment",
       meta: "India",
       tags: ["Real Estate Website", "Social Media"],
@@ -113,18 +93,12 @@ export const caseStudies = {
       href: "https://thenestoryrealestate.com/",
     },
     {
-      client: "Travways Tours",
+      slug: "training-world",
+      client: "Training World",
       meta: "India",
-      tags: ["Corporate Travel Website", "Responsive Design"],
-      body: "A video-led website for a business travel and events company, covering conferences, incentive programmes, exhibitions and holidays, with destination pages by region.",
-      href: "https://travways.com/",
-    },
-    {
-      client: "UP Open Golf Tournament",
-      meta: "India",
-      tags: ["Event Website", "Responsive Design"],
-      body: "The website for the first UP Open, played at Lucknow Golf Club in November 2026, bringing together the tournament story, results, gallery and player contacts.",
-      href: "https://upopengolf.com/",
+      tags: ["Fitness Website", "Responsive Design"],
+      body: "A website for a bespoke fitness studio and official Hyrox training club in New Delhi, presenting its space, training programmes and gallery, with WhatsApp as the way to enquire.",
+      href: "https://trainingworld.co.in/",
     },
   ],
 };
@@ -133,10 +107,11 @@ export const pricing = {
   eyebrow: "Services & pricing",
   title: "Clear ranges. Clear boundaries.",
   body: "Every project is scoped before anything is billed. Taxes apply.",
+  // USD is set separately, roughly 40% above a straight conversion. Update both when prices change.
   items: [
     {
       name: "Branding & marketing",
-      price: "₹25,000 – 1,00,000",
+      price: { inr: "₹25,000 – 1,00,000", usd: "$400 – 1,500" },
       unit: "per month",
       notes: [
         "Creative, Growth and Performance packages",
@@ -145,7 +120,7 @@ export const pricing = {
     },
     {
       name: "Website & e-commerce",
-      price: "₹40,000 – 5,00,000",
+      price: { inr: "₹40,000 – 5,00,000", usd: "$600 – 7,500" },
       unit: "per project",
       notes: [
         "Fixed fee after scoping",
@@ -154,7 +129,7 @@ export const pricing = {
     },
     {
       name: "WhatsApp & AI automation",
-      price: "₹60,000 – 2,00,000",
+      price: { inr: "₹60,000 – 2,00,000", usd: "$900 – 3,000" },
       unit: "per project",
       notes: [
         "Channels, languages and integrations set the fee",
@@ -163,7 +138,7 @@ export const pricing = {
     },
     {
       name: "Custom software, ERP & CRM",
-      price: "₹1,00,000 – 10,00,000",
+      price: { inr: "₹1,00,000 – 10,00,000", usd: "$1,500 – 15,000" },
       unit: "per project",
       notes: [
         "Modules, user roles and integrations set the fee",
@@ -172,6 +147,10 @@ export const pricing = {
     },
   ],
 };
+
+// Product demos are hidden for now. Set to true to bring the section back.
+// Until then the footer product links go to the services section.
+export const showProducts: boolean = false;
 
 export const products = {
   eyebrow: "Product demos",
@@ -204,33 +183,47 @@ export const process = {
   ],
 };
 
+type TeamMember = { name: string; title: string; photo: "devansh" | "pratik"; quote: string; linkedin?: string };
+
+// The LinkedIn link only shows for people who have one here.
+export const team: TeamMember[] = [
+  { name: "Devansh Saha", title: "Founder and CEO", photo: "devansh", quote: "Ctrl+Alt+Design" },
+  {
+    name: "Pratik Kuril",
+    title: "CTO",
+    photo: "pratik",
+    quote: "Logic and Imagination",
+    linkedin: "https://www.linkedin.com/in/kurilpratik",
+  },
+];
+
 export const faq = {
   eyebrow: "FAQs",
   title: "Straight answers on pricing, ownership and support.",
   items: [
     {
-      q: "How much will it cost?",
-      a: "Websites run ₹40,000 – 5,00,000 per project, WhatsApp and AI automation ₹60,000 – 2,00,000, and custom software ₹1,00,000 – 10,00,000, plus taxes. Branding and marketing retainers run ₹25,000 – 1,00,000 a month. The fee is fixed after scoping, before anything is billed.",
-    },
-    {
-      q: "Are there costs beyond your fee?",
-      a: "Ad spend and third-party platform charges, such as WhatsApp usage, are paid separately. We list them in your proposal so there are no surprises.",
+      q: "How fast will you reply?",
+      a: "We reply within one business day. For a quicker answer, message us on WhatsApp.",
     },
     {
       q: "Who owns the website, software and accounts?",
       a: "Ownership of deliverables, domains and accounts is written into your proposal before work starts, so you know exactly what you own at handover.",
     },
     {
-      q: "What support do I get after launch?",
-      a: "Every project plan ends with launch and support. Support hours and scope are agreed in your proposal, and retainers are available for ongoing work.",
-    },
-    {
       q: "Can you work with us remotely?",
       a: "Yes. We are remote-first, work across time zones and bill in INR or USD.",
     },
     {
-      q: "How fast will you reply?",
-      a: "We reply within one business day. For a quicker answer, message us on WhatsApp.",
+      q: "What support do I get after launch?",
+      a: "Every project plan ends with launch and support. Support hours and scope are agreed in your proposal, and retainers are available for ongoing work.",
+    },
+    {
+      q: "Are there costs beyond your fee?",
+      a: "Ad spend and third-party platform charges, such as WhatsApp usage, are paid separately. We list them in your proposal so there are no surprises.",
+    },
+    {
+      q: "How much will it cost?",
+      a: "Websites run ₹40,000 – 5,00,000 per project, WhatsApp and AI automation ₹60,000 – 2,00,000, and custom software ₹1,00,000 – 10,00,000, plus taxes. Branding and marketing retainers run ₹25,000 – 1,00,000 a month. The fee is fixed after scoping, before anything is billed.",
     },
   ],
 };
@@ -252,25 +245,19 @@ export const getStarted = {
 
 export const about = {
   title: "One team. Two disciplines. Zero seams.",
-  kicker: "Strategic Digital Infrastructure",
-  paragraphs: [
-    "Jaide Ecotech is a technology and creative powerhouse. Our experienced engineers build design-led websites, high-converting e-commerce brands, custom ERPs, CRMs and AI integrations. Our in-house creative studio shapes brand architecture, digital platforming and campaigns that carry those products to market.",
-    "Because strategy, code and creative sit together, nothing is lost in translation — from first sketch to scaled operation.",
-  ],
-  stats: [
-    { value: "2", label: "Cores: Software & Creative, working as one" },
-    { value: "100%", label: "In-house — no hand-offs to third parties" },
-  ],
   promise:
     "We lead with design, put engineering first and plan for growth, so your digital systems are beautiful to use, solid underneath and ready to scale.",
 };
 
 export const global = {
   eyebrow: "Serving globally",
-  title: "Based in India. Built for the world.",
-  body: "Our remote-first engineering and creative teams work with founders and organisations across time zones, with clear communication, structured delivery and multi-currency billing.",
+  title: { muted: "Based in India.", strong: "Built for the world." },
   regions: ["India", "Middle East", "Europe & UK", "North America", "Asia-Pacific"],
-  points: ["Remote-first delivery", "Time-zone friendly", "INR & USD billing"],
+  points: [
+    { name: "Remote-first", body: "Our engineering and creative teams are set up to deliver remotely." },
+    { name: "Across time zones", body: "We work with founders and organisations around the world." },
+    { name: "INR or USD", body: "Clients in India pay in INR. Everyone else pays in USD." },
+  ],
 };
 
 export const footer = {
@@ -282,16 +269,16 @@ export const footer = {
     "Integrated Branding & Development",
   ],
   company: [
-    { label: "Our work", href: "#work" },
-    { label: "Who we are", href: "#about" },
-    { label: "How we work", href: "#process" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Our work", href: "/#work" },
+    { label: "Who we are", href: "/#about" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "How we work", href: "/#process" },
+    { label: "FAQ", href: "/#faq" },
   ],
   products: [
-    { label: "CRM software", href: "#products" },
-    { label: "WhatsApp automation", href: "#products" },
-    { label: "Industry software", href: "#products" },
+    { label: "CRM software", href: showProducts ? "#products" : "#services" },
+    { label: "WhatsApp automation", href: showProducts ? "#products" : "#services" },
+    { label: "Industry software", href: showProducts ? "#products" : "#services" },
   ],
   // These live on the current site; update them when this site replaces it.
   legal: [

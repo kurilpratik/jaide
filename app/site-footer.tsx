@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { clients, contact, footer } from "./content";
 
 type FooterLink = { label: string; href: string };
@@ -26,13 +27,13 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
       <ul className="mt-2.5">
         {links.map((l) => (
           <li key={l.label}>
-            <a
+            <Link
               href={l.href}
               {...external(l.href)}
               className="inline-block py-1.5 text-ink underline-offset-4 hover:text-terracotta-600 hover:underline"
             >
               {l.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -47,12 +48,12 @@ export function SiteFooter() {
       data-panel
       className="flex flex-col gap-2.5 bg-[linear-gradient(115deg,#b5532b_0%,#d2692f_22%,#e59a5c_48%,#e8cfae_74%,#efeddc_100%)] px-6 pt-32 pb-4 md:px-12 lg:grid lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(17rem,25%)] lg:px-[6vw] lg:pt-[24vh]"
     >
-      <div className="flex flex-col justify-between gap-14 rounded-3xl bg-white p-6 md:p-10">
+      <div data-reveal="grow" className="flex flex-col justify-between gap-14 rounded-3xl bg-white p-6 md:p-10">
         <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_auto] lg:gap-x-6 xl:gap-x-10">
           <div className="space-y-8">
             <LinkGroup title="Company" links={footer.company} />
           </div>
-          <LinkGroup title="Services" links={footer.offerings.map((label) => ({ label, href: "#services" }))} />
+          <LinkGroup title="Services" links={footer.offerings.map((label) => ({ label, href: "/#services" }))} />
           <div className="space-y-8">
             <LinkGroup title="Products" links={footer.products} />
             <LinkGroup
@@ -73,7 +74,7 @@ export function SiteFooter() {
 
       {/* Two cards split by a slanted gap. Each is a straight block joined to a skewed one,
           so the slanted edge keeps its rounded corners at any width. */}
-      <div className="flex flex-col">
+      <div data-reveal="grow" className="flex flex-col">
         <div className="relative z-0 px-6 pt-8 pb-16 md:px-10 lg:px-8">
           <span aria-hidden className="absolute inset-x-0 top-0 bottom-1/2 -z-10 rounded-t-3xl bg-white" />
           <span aria-hidden className="absolute inset-x-0 top-[45%] bottom-0 -z-10 origin-left -skew-y-2 rounded-b-3xl bg-white lg:-skew-y-[3.5deg]" />

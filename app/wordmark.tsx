@@ -13,8 +13,11 @@ uniform vec2 camera;
 uniform vec4 bubbles[${COUNT}]; // xyz and radius, nearest first
 
 const float SPAN = 1.6;  // width of the view at distance 1
+const float RISE = 0.6;  // most height it may cover, so a tall panel zooms in instead of running out of bubbles
 const float EYE = 0.055; // half the distance between the two viewpoints
 const float FOCUS = 4.2; // distance at which the two views line up
+
+const float BLUR = 0.7;  // 0 is a hard edge, 1 is fully diffuse
 
 const vec3 INK = vec3(0.165, 0.039, 0.322);
 
@@ -40,29 +43,33 @@ vec4 view(vec2 q, float eye) {
     if (along <= 0.0) continue;
     vec3 off = along * ray - to;
     float dist = length(off);
-    float cover = clamp((r - dist) / (along * SPAN / size.x) + 0.5, 0.0, 1.0);
+    // Out of focus: each bubble fades from well inside its radius to well outside it.
+    float cover = 1.0 - smoothstep(r * (1.0 - BLUR), r * (1.0 + BLUR), dist);
     if (cover <= 0.0) continue;
-    vec2 n = off.xy / r;
-    vec3 c = gradient(vec2(0.5 + n.x * 0.5, 0.5 - n.y * 0.5));
+    vec2 n = off.xy / (r * (1.0 + BLUR));
+    vec3 c = gradient(vec2(0.5 + n.x * 0.5, 0.55 - n.y * 0.95));
     acc += vec4(c, 1.0) * cover * (1.0 - acc.a);
   }
   return acc;
 }
 
 void main() {
-  vec2 q = vec2(uv.x - 0.5, (0.5 - uv.y) * size.y / size.x) * SPAN;
+  vec2 q = vec2(uv.x - 0.5, (0.5 - uv.y) * size.y / size.x) * min(SPAN, RISE * size.x / size.y);
   vec4 l = view(q, -EYE);
   vec4 r = view(q, EYE);
   float both = min(l.a, r.a);
   float any = max(l.a, r.a);
   vec3 body = (l.rgb + r.rgb) / max(l.a + r.a, 0.001);
-  // Where only one eye sees a bubble, its edge splits off as a band of flat colour.
+  // Where only one eye sees a bubble, its edge picks up a warm or pink cast.
   vec3 edge = l.a > r.a ? vec3(0.941, 0.635, 0.416) : vec3(0.780, 0.270, 0.560);
-  gl_FragColor = vec4(INK * (1.0 - any) + body * both + edge * (any - both), 1.0);
+  vec3 col = INK * (1.0 - any) + body * both + edge * (any - both);
+  // A little noise keeps the long fades from banding.
+  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 128.0;
+  gl_FragColor = vec4(col, 1.0);
 }`;
 
 // Fixed pseudo-random sizes, so every visit gets the same composition.
-const radii = Array.from({ length: COUNT }, (_, i) => 0.25 + 0.75 * ((i * 0.618) % 1));
+const radii = Array.from({ length: COUNT }, (_, i) => 0.55 + 0.6 * ((i * 0.618) % 1));
 
 function startBubbles(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
@@ -151,9 +158,12 @@ function startBubbles(canvas: HTMLCanvasElement) {
 }
 
 /**
- * JAIDE across the full width, its letters opening onto drifting gradient bubbles. The text layer is
+ * JAIDE across the width, stopping short of the fixed menu button (44px plus a 24px gap), its letters opening onto soft, drifting gradient light. The text layer is
  * black on white and screen-blended, so white hides the canvas and black lets it through. Without
  * WebGL the letters are plain ink.
+ *
+ * On phones the letters would be too small for that, so the light fills an edge-to-edge panel instead,
+ * with JAIDE in white at its base.
  */
 export function Wordmark() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -163,10 +173,14 @@ export function Wordmark() {
   }, []);
 
   return (
-    <div className="@container relative isolate overflow-hidden">
-      {/* Inset so rounding never leaves a sliver of it outside the white layer. */}
-      <canvas ref={canvas} aria-hidden className="absolute inset-0.5 size-[calc(100%-4px)] bg-ink" />
-      <p className="relative flex justify-center bg-white text-[38cqw] leading-[0.76] font-semibold tracking-[-0.045em] whitespace-nowrap text-black mix-blend-screen select-none">
+    <div
+      data-wordmark
+      className="@container relative isolate overflow-hidden max-md:-mx-6 max-md:flex max-md:min-h-[70vw] max-md:flex-1 max-md:flex-col max-md:justify-end max-md:px-6 max-md:pb-6 md:mr-17"
+    >
+      {/* Inset at the sides and bottom so rounding never leaves a sliver of it outside the white layer. */}
+      <canvas ref={canvas} aria-hidden className="absolute top-0 left-0 size-full bg-ink md:left-0.5 md:h-[calc(100%-2px)] md:w-[calc(100%-4px)]" />
+      {/* The negative margin trims the space above the capitals, so they start at the very top of the box. */}
+      <p className="relative -mt-[0.026em] flex justify-center text-[38cqw] leading-[0.76] font-semibold tracking-[-0.045em] whitespace-nowrap text-white select-none md:bg-white md:text-black md:mix-blend-screen">
         {/* Evens out the side bearings of J and E. */}
         <span className="-translate-x-[0.02em]">JAIDE</span>
       </p>

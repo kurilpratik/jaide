@@ -132,6 +132,8 @@ export function ClientLogos() {
 
   return (
     <section
+      id="clients"
+      data-panel
       ref={section}
       aria-labelledby="clients-title"
       onPointerMove={follow}

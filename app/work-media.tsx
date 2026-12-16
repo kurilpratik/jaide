@@ -1,13 +1,23 @@
 import Image, { type StaticImageData } from "next/image";
 import eastboundDesktop from "../public/work/eastbound-desktop.webp";
 import eastboundMobile from "../public/work/eastbound-mobile.webp";
+import eastboundAbout from "../public/work/eastbound-about.webp";
+import eastboundDestinations from "../public/work/eastbound-destinations.webp";
+import eastboundExperiences from "../public/work/eastbound-experiences.webp";
 import nestoryDesktop from "../public/work/nestory-desktop.png";
 import nestoryMobile from "../public/work/nestory-mobile.png";
+import nestoryAbout from "../public/work/nestory-about.webp";
+import nestoryCategories from "../public/work/nestory-categories.webp";
+import nestoryServices from "../public/work/nestory-services.webp";
 import someofriti from "../public/work/someofriti.webp";
-import travwaysDesktop from "../public/work/travways-desktop.webp";
-import travwaysMobile from "../public/work/travways-mobile.webp";
-import upopenDesktop from "../public/work/upopen-desktop.webp";
-import upopenMobile from "../public/work/upopen-mobile.webp";
+import someofritiAbout from "../public/work/someofriti-about.webp";
+import someofritiCaseStudy from "../public/work/someofriti-case-study.webp";
+import someofritiProjects from "../public/work/someofriti-projects.webp";
+import trainingWorldDesktop from "../public/work/trainingworld-desktop.webp";
+import trainingWorldMobile from "../public/work/trainingworld-mobile.webp";
+import trainingWorldAbout from "../public/work/trainingworld-about.webp";
+import trainingWorldGallery from "../public/work/trainingworld-gallery.webp";
+import trainingWorldSpace from "../public/work/trainingworld-space.webp";
 
 function SiteMedia({ name, desktop, mobile }: { name: string; desktop: StaticImageData; mobile: StaticImageData }) {
   return (
@@ -45,12 +55,8 @@ function EastboundMedia() {
   return <SiteMedia name="Eastbound Group" desktop={eastboundDesktop} mobile={eastboundMobile} />;
 }
 
-function TravwaysMedia() {
-  return <SiteMedia name="Travways Tours" desktop={travwaysDesktop} mobile={travwaysMobile} />;
-}
-
-function UpOpenMedia() {
-  return <SiteMedia name="UP Open Golf Tournament" desktop={upopenDesktop} mobile={upopenMobile} />;
+function TrainingWorldMedia() {
+  return <SiteMedia name="Training World" desktop={trainingWorldDesktop} mobile={trainingWorldMobile} />;
 }
 
 function SomeofritiMedia() {
@@ -68,6 +74,36 @@ export const workMedia: Record<string, () => React.JSX.Element> = {
   "Nestory Real Estate & Investment": NestoryMedia,
   someofriti: SomeofritiMedia,
   "Eastbound Group": EastboundMedia,
-  "Travways Tours": TravwaysMedia,
-  "UP Open Golf Tournament": UpOpenMedia,
+  "Training World": TrainingWorldMedia,
 };
+
+const workShots: Record<string, StaticImageData[]> = {
+  "Nestory Real Estate & Investment": [nestoryCategories, nestoryAbout, nestoryServices],
+  someofriti: [someofritiProjects, someofritiCaseStudy, someofritiAbout],
+  "Eastbound Group": [eastboundDestinations, eastboundAbout, eastboundExperiences],
+  "Training World": [trainingWorldSpace, trainingWorldAbout, trainingWorldGallery],
+};
+
+/* Three sections of the project's site, cutting from one to the next over the tile while its
+   parent `group` is hovered or keyboard-focused. Every hover starts from the first shot. Not shown on touch, where the images would never be seen. */
+export function WorkShots({ client }: { client: string }) {
+  const shots = workShots[client];
+  if (!shots) return null;
+  return (
+    <span className="absolute inset-0 hidden opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:block">
+      {shots.map((shot, i) => (
+        <Image
+          key={shot.src}
+          src={shot}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 62vw, 90vw"
+          style={{ "--shot": i } as React.CSSProperties}
+          className="object-cover object-top group-hover:animate-work-shot group-focus-visible:animate-work-shot"
+        />
+      ))}
+      {/* Keeps the tile's edge visible when a shot is white like the page. */}
+      <span className="absolute inset-0 rounded-3xl ring-1 ring-ink/10 ring-inset" />
+    </span>
+  );
+}

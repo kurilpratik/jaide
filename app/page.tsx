@@ -1,3 +1,7 @@
+import Image from "next/image";
+import devansh from "../public/team/devansh.webp";
+import pratik from "../public/team/pratik.webp";
+import studio from "../public/contact/studio-haze.webp";
 import {
   about,
   contact,
@@ -9,11 +13,14 @@ import {
   process,
   products,
   services,
+  showProducts,
+  team,
 } from "./content";
 import { ClientLogos } from "./client-logos";
 import { ContactForm } from "./contact-form";
 import { SiteFooter } from "./site-footer";
 import { SiteShell } from "./site-shell";
+import { ctaGradient, SlantButton, SlantPair } from "./slant-pair";
 import { Wordmark } from "./wordmark";
 import { WorkGallery } from "./work-gallery";
 
@@ -22,7 +29,7 @@ const panel = `relative ${gutter} py-24 lg:py-32`;
 
 function Heading({ muted, strong, as: Tag = "h2" }: { muted: string; strong: string; as?: "h1" | "h2" }) {
   return (
-    <Tag className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl">
+    <Tag data-reveal className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl">
       <span className="block text-ghost">{muted}</span>
       <span className="block text-ink">{strong}</span>
     </Tag>
@@ -60,73 +67,58 @@ function Glyph({ i }: { i: number }) {
   );
 }
 
-// Button hovers. Vertical on purpose: a horizontal skew leaves it unchanged, so the two
-// blocks of a button still match where they overlap.
-const ctaGradient =
-  "bg-[linear-gradient(to_bottom,var(--color-indigo-700),var(--color-purple-500))]";
-const sandGradient = "bg-[linear-gradient(to_bottom,var(--color-sand),var(--color-peach))]";
-
-const slantTones = {
-  dark: { text: "text-white", fill: "bg-ink", layer: "", hoverFill: ctaGradient },
-  sand: { text: "text-terracotta-700", fill: "bg-sand", layer: "", hoverFill: sandGradient },
-  light: { text: "text-ink", fill: "bg-white group-hover:bg-sand", layer: "", hoverFill: "" },
-  ghost: { text: "text-white", fill: "bg-white", layer: "opacity-20 transition-opacity group-hover:opacity-30", hoverFill: "" },
-};
-
-type SlantLink = { href: string; label: string; tone: keyof typeof slantTones };
-
-/* Two buttons split by a slanted gap, the same construction as the footer cards: each is a
-   straight block joined to a skewed one. The fade sits on the layer, so the overlap never shows. */
-function SlantPair({ links, large = false }: { links: [SlantLink, SlantLink]; large?: boolean }) {
-  const size = large ? "h-13 px-4 text-sm sm:h-15 sm:px-7 sm:text-lg lg:h-13 lg:px-6 lg:text-base" : "h-12 px-4 text-sm sm:px-5";
+/* Circled arrow set like a letter of the headline. One unit is 1/1000 em, and the 116 line weight sits
+   between Geist Semibold's stems (128) and horizontals (104). The arrow is an outline with a thin
+   round-joined stroke, which softens its corners without fully rounding the ends.
+   It drops out of the ring and returns from the top on a loop (arrow-drop in globals.css). */
+function DownArrow() {
   return (
-    <div className="flex gap-1.5">
-      {links.map(({ href, label, tone }, i) => {
-        const t = slantTones[tone];
-        const [straight, slanted] = i === 0 ? ["left-0 rounded-l-xl", "right-0 rounded-r-xl"] : ["right-0 rounded-r-xl", "left-0 rounded-l-xl"];
-        return (
-          <a
-            key={href}
-            href={href}
-            className={`group relative isolate inline-flex items-center rounded-xl font-medium whitespace-nowrap outline-offset-4 ${size} ${t.text}`}
-          >
-            <span aria-hidden className={`absolute inset-0 -z-10 ${t.layer}`}>
-              <span className={`absolute inset-y-0 w-3/4 transition-colors ${straight} ${t.fill}`} />
-              <span className={`absolute inset-y-0 w-1/2 -skew-x-12 transition-colors ${slanted} ${t.fill}`} />
-            </span>
-            {t.hoverFill && (
-              <span
-                aria-hidden
-                className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-              >
-                <span className={`absolute inset-y-0 w-3/4 ${straight} ${t.hoverFill}`} />
-                <span className={`absolute inset-y-0 w-1/2 -skew-x-12 ${slanted} ${t.hoverFill}`} />
-              </span>
-            )}
-            {label}
-          </a>
-        );
-      })}
-    </div>
+    <svg viewBox="0 0 880 880" className="inline-block size-[0.88em] align-[-0.095em]" fill="none" stroke="currentColor" aria-hidden>
+      <circle cx="440" cy="440" r="382" strokeWidth="116" />
+      <clipPath id="arrow-ring">
+        <circle cx="440" cy="440" r="325" />
+      </clipPath>
+      <g clipPath="url(#arrow-ring)">
+        <path
+          d="M398 238L398 475L290 367L231 426L440 635L649 426L590 367L482 475L482 238Z"
+          fill="currentColor"
+          strokeWidth="32"
+          strokeLinejoin="round"
+          className="motion-safe:animate-arrow-drop"
+        />
+      </g>
+    </svg>
   );
 }
 
 function Hero() {
+  const lastWord = hero.lines[1].lastIndexOf(" ") + 1;
   return (
     <section
       id="top"
       data-panel
-      className={`relative ${gutter} flex min-h-svh flex-col justify-between gap-12 pt-28 pb-12 lg:gap-10 lg:pb-[7vh]`}
+      className={`relative ${gutter} flex min-h-svh flex-col justify-between gap-8 pb-8 md:gap-12 md:pb-12 lg:gap-10 lg:pb-[7vh]`}
     >
       <Wordmark />
       <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
-        <h1 className="-ml-[0.04em] text-[13vw] leading-[0.98] font-semibold tracking-[-0.05em] text-balance text-neutral-900 sm:text-[10vw] lg:text-[min(4.5vw,10.125vh)] lg:whitespace-nowrap">
+        <h1 className="motion-safe:animate-rise -ml-[0.04em] text-[13vw] leading-[0.98] font-semibold tracking-[-0.05em] text-balance text-neutral-900 sm:text-[10vw] lg:text-[min(4.5vw,10.125vh)] lg:leading-[1.06] lg:whitespace-nowrap">
           {hero.lines[0]} <br className="hidden lg:block" />
-          {hero.lines[1]}
+          {/* The arrow stays on the same line as the last word. */}
+          {hero.lines[1].slice(0, lastWord)}
+          <span className="whitespace-nowrap">
+            {hero.lines[1].slice(lastWord)}
+            <a
+              href="#work"
+              aria-label="Scroll to our work"
+              className="ml-[0.16em] rounded-full text-terracotta-400 outline-offset-4 transition-colors hover:text-terracotta-600"
+            >
+              <DownArrow />
+            </a>
+          </span>
         </h1>
         <div className="mt-6 lg:mt-0">
-          <p className="max-w-[34ch] text-lg leading-snug text-pretty text-neutral-600">{hero.tagline}</p>
-          <div className="mt-8 lg:mt-6">
+          <p className="motion-safe:animate-rise max-w-[34ch] text-lg leading-snug text-pretty text-neutral-600 [--rise-delay:120ms]">{hero.tagline}</p>
+          <div className="motion-safe:animate-rise mt-8 [--rise-delay:240ms] lg:mt-6">
             <SlantPair
               large
               links={[
@@ -141,54 +133,54 @@ function Hero() {
   );
 }
 
+const servicePanels = [
+  { fill: "bg-sand", title: "text-ink", text: "text-body" },
+  { fill: "bg-ink", title: "text-white", text: "text-white/85" },
+  { fill: "bg-terracotta-600", title: "text-white selection:bg-white selection:text-terracotta-600", text: "text-white selection:bg-white selection:text-terracotta-600" },
+];
+
+/* Three panels split by slanted gaps on desktop, built like SlantPair: the outer two join a
+   straight block to a skewed one, and the middle one is skewed on both sides. */
 function Services() {
+  const last = services.items.length - 1;
   return (
-    <section id="services" data-panel className={`${panel} flex flex-col gap-16 lg:gap-20`}>
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <Heading muted="Three outcomes." strong={"One in\u2011house team."} />
-        <div className="max-w-xl space-y-4 text-sm leading-relaxed">
-          <p className="font-semibold text-ink">{about.kicker}</p>
-          {about.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <dl className="flex gap-8 pt-2">
-            {about.stats.map((s) => (
-              <div key={s.value}>
-                <dt className="text-2xl font-semibold tracking-tight text-ink">{s.value}</dt>
-                <dd className="mt-1 max-w-[9rem] text-xs text-muted">{s.label}</dd>
+    <section id="services" data-panel className={panel}>
+      <h2 className="sr-only">{services.label}</h2>
+      <div className="grid gap-2.5 lg:grid-cols-3">
+        {services.items.map((s, i) => {
+          const tone = servicePanels[i];
+          return (
+            <div
+              key={s.title}
+              data-reveal
+              className={`relative isolate flex flex-col justify-between gap-12 p-7 md:p-10 lg:min-h-[min(64vh,40rem)] lg:py-10 lg:pr-10 ${i === 0 ? "lg:pl-10" : "lg:pl-14 xl:pl-16"}`}
+            >
+              <span aria-hidden className={`absolute inset-0 -z-10 rounded-3xl lg:hidden ${tone.fill}`} />
+              <span aria-hidden className="absolute inset-0 -z-10 hidden lg:block">
+                {i === 0 && <span className={`absolute inset-y-0 left-0 w-1/2 rounded-l-3xl ${tone.fill}`} />}
+                {i === last && <span className={`absolute inset-y-0 right-0 w-1/2 rounded-r-3xl ${tone.fill}`} />}
+                <span
+                  className={`absolute inset-y-0 -skew-x-6 rounded-3xl ${i === 0 ? "right-0 w-3/4" : i === last ? "left-0 w-3/4" : "inset-x-0"} ${tone.fill}`}
+                />
+              </span>
+              <div>
+                <h3 className={`text-5xl leading-none font-semibold tracking-[-0.045em] md:text-6xl lg:text-[3.9vw] ${tone.title}`}>
+                  {s.title}.
+                </h3>
+                <p className={`mt-5 max-w-[32ch] leading-relaxed text-pretty ${tone.text}`}>{s.body}</p>
               </div>
-            ))}
-          </dl>
-        </div>
+              <ul className={`space-y-2 text-xl leading-snug font-medium tracking-[-0.015em] xl:text-2xl ${tone.title}`}>
+                {s.includes.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
-      <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-4">
-        {services.items.map((s, i) => (
-          <div key={s.title}>
-            <Glyph i={i} />
-            <h3 className="mt-5 font-semibold text-ink">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {s.points.map((p) => (
-                <li key={p} className="flex gap-2.5">
-                  <Dot />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <a href="#contact" className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
-              {s.cta} <Arrow />
-            </a>
-          </div>
-        ))}
-        <div>
-          <Glyph i={3} />
-          <h3 className="mt-5 font-semibold text-ink">{services.supportingTitle}</h3>
-          <ul className="mt-5 space-y-2.5 text-sm">
-            {services.supporting.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </div>
+      <div data-reveal className="mt-8 flex flex-col items-start gap-6 lg:mt-10">
+        <p className="max-w-[54ch] text-lg leading-snug text-pretty text-ink">{services.note}</p>
+        <SlantButton large href="#contact" label={services.cta} tone="dark" />
       </div>
     </section>
   );
@@ -196,7 +188,7 @@ function Services() {
 
 function Work() {
   return (
-    <section id="work" data-panel className="relative mt-12 py-24 pin:mt-32 pin:mb-24 pin:py-0">
+    <section id="work" data-panel className="relative mt-12 pt-24 pin:mt-32 pin:mb-24 pin:pt-0">
       <WorkGallery>
         <div className="shrink-0 pin:whitespace-nowrap"><Heading muted="Real work for" strong="real businesses." /></div>
       </WorkGallery>
@@ -210,7 +202,7 @@ function Products() {
       <Heading muted="See it working" strong="before you commit." />
       <div className="grid gap-5 md:grid-cols-3">
         {products.items.map((p, i) => (
-          <article key={p.name} className="flex flex-col rounded-3xl bg-tile p-8">
+          <article key={p.name} data-reveal className="flex flex-col rounded-3xl bg-tile p-8">
             <Glyph i={i + 1} />
             <h3 className="mt-6 text-lg font-semibold text-ink">{p.name}</h3>
             <p className="mt-2 text-sm leading-relaxed">{p.body}</p>
@@ -224,6 +216,51 @@ function Products() {
   );
 }
 
+const portraits = { devansh, pratik };
+
+/* The portraits are cut-outs with their scattered edges baked into the file, so the card shows through. */
+function Team() {
+  return (
+    <section id="team" data-panel className={`relative ${gutter} flex flex-col items-center gap-10 py-12 lg:gap-12 lg:py-16`}>
+      <h2 data-reveal className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-ink md:text-5xl">Meet Jaide</h2>
+      <ul className="grid w-full max-w-[34rem] grid-cols-2 gap-4 sm:gap-7">
+        {team.map((m) => (
+          <li key={m.name} data-reveal className="group flex flex-col items-center text-center">
+            <div className="relative aspect-square w-full overflow-hidden rounded-[20%] border border-line bg-white">
+              <Image
+                src={portraits[m.photo]}
+                alt={`Portrait of ${m.name}`}
+                fill
+                sizes="(min-width: 640px) 258px, 45vw"
+                className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+              />
+            </div>
+            <h3 className="mt-6 text-xl leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-2xl">{m.name}</h3>
+            <span aria-hidden className="relative my-4 h-px w-14 bg-line">
+              <span className="absolute top-1/2 left-1/2 size-1 -translate-1/2 rounded-full bg-ink" />
+            </span>
+            <p className="text-ink sm:text-lg">{m.title}</p>
+            <p className="mt-1 text-sm text-muted sm:text-base">{m.quote}</p>
+            {m.linkedin && (
+              <a
+                href={m.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${m.name} on LinkedIn`}
+                className="mt-5 grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+                </svg>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Faq() {
   return (
     <section id="faq" data-panel className={`${panel} grid gap-12 lg:grid-cols-2 lg:gap-16`}>
@@ -232,7 +269,7 @@ function Faq() {
       </div>
       <div className="divide-y divide-line border-y border-line">
         {faq.items.map((f, i) => (
-          <details key={f.q} open={i === 0} className="faq-item group">
+          <details key={f.q} data-reveal open={i === 0} className="faq-item group">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
               <h3 className="text-2xl leading-tight font-bold tracking-[-0.02em] text-balance text-black md:text-3xl">{f.q}</h3>
               <svg
@@ -260,9 +297,9 @@ function Manifesto() {
     <section
       id="about"
       data-panel
-      className="relative bg-ink text-white pin:h-[220vh]"
+      className="relative bg-ink text-white hold:h-[340vh]"
     >
-      <div className={`${gutter} relative flex min-h-svh flex-col justify-center py-32 pin:sticky pin:top-0 pin:h-screen pin:py-0`}>
+      <div className={`${gutter} relative flex min-h-svh flex-col justify-center py-32 hold:sticky hold:top-0 hold:h-lvh hold:py-0`}>
         <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(120%_95%_at_50%_118%,#fbe9dc_0%,#f0a26a_16%,#d2692f_32%,#b5532b_46%,#9a3a8c_62%,var(--color-purple-500)_82%)]"
@@ -293,16 +330,54 @@ function Manifesto() {
   );
 }
 
+/* One length of pipe. The two ends are straight, every joint is slanted: sideways on desktop,
+   downwards on phones, where the pipe runs along the left edge. */
+function PipeSegment({ i, fill }: { i: number; fill: string }) {
+  const first = i === 0;
+  const last = i === process.steps.length - 1;
+  return (
+    <span aria-hidden className="absolute inset-0">
+      {first && <span className={`absolute inset-x-0 top-0 h-3/4 rounded-t-xl lg:inset-y-0 lg:right-auto lg:h-auto lg:w-3/4 lg:rounded-l-xl lg:rounded-tr-none ${fill}`} />}
+      {last && <span className={`absolute inset-x-0 bottom-0 h-3/4 rounded-b-xl lg:inset-y-0 lg:left-auto lg:h-auto lg:w-3/4 lg:rounded-r-xl lg:rounded-bl-none ${fill}`} />}
+      <span
+        className={`absolute inset-x-0 -skew-y-12 lg:inset-y-0 lg:skew-y-0 lg:-skew-x-12 ${
+          first ? "top-1/2 bottom-0 rounded-b-xl lg:right-0 lg:left-1/2 lg:rounded-r-xl lg:rounded-bl-none" : last ? "top-0 bottom-1/2 rounded-t-xl lg:right-1/2 lg:left-0 lg:rounded-l-xl lg:rounded-tr-none" : "inset-y-0 rounded-xl lg:inset-x-0"
+        } ${fill}`}
+      />
+    </span>
+  );
+}
+
+/* A pipeline. On desktop each segment fills as the list's --p passes its --at, so a slightly deeper
+   neutral runs left to right while scrolling. Elsewhere it is simply full. */
 function Process() {
   return (
     <section id="process" data-panel className={`${panel} flex flex-col gap-14`}>
       <Heading muted="From first call" strong="to ongoing support." />
-      <ol className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+      <ol data-progress className="grid gap-1.5 lg:grid-cols-5">
         {process.steps.map((s, i) => (
-          <li key={s.name} className="border-t border-line pt-6">
-            <span className="text-sm font-semibold text-terracotta-600 tabular-nums">0{i + 1}</span>
-            <h3 className="mt-3 text-lg font-semibold text-ink">{s.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed">{s.body}</p>
+          <li
+            key={s.name}
+            data-reveal
+            style={{ "--at": 0.15 + i * 0.1 } as React.CSSProperties}
+            className="grid grid-cols-[3rem_1fr] grid-rows-[auto_1fr] gap-x-5 [--on:1] lg:grid-cols-[auto_1fr] lg:grid-rows-[4rem_auto] lg:gap-x-3 pin:[--on:clamp(0,(var(--p,1)-var(--at))*1000,1)]"
+          >
+            <span className="relative col-start-1 col-end-2 row-start-1 row-end-3 lg:col-end-3 lg:row-end-2">
+              <PipeSegment i={i} fill="bg-tile" />
+              <span
+                aria-hidden
+                className="absolute inset-0 pin:transition-[clip-path] pin:duration-700 pin:ease-[cubic-bezier(0.3,0.2,0.1,1)] pin:[--x:calc(var(--on)*120%-10%)] pin:[clip-path:polygon(-10%_0,var(--x)_0,calc(var(--x)-0.85rem)_100%,-10%_100%)]"
+              >
+                <PipeSegment i={i} fill="bg-[#e7e5de]" />
+              </span>
+            </span>
+            <span className="relative col-start-1 row-start-1 pt-5 text-center text-sm font-semibold tabular-nums lg:self-center lg:pt-0 lg:pl-6">
+              0{i + 1}
+            </span>
+            <h3 className="relative col-start-2 row-start-1 pt-4 text-lg font-semibold text-ink lg:self-center lg:pt-0">
+              {s.name}
+            </h3>
+            <p className="col-start-2 col-end-3 row-start-2 mt-1 pb-8 text-sm leading-relaxed lg:col-start-1 lg:mt-5 lg:pr-4 lg:pb-0 lg:pl-6">{s.body}</p>
           </li>
         ))}
       </ol>
@@ -310,31 +385,73 @@ function Process() {
   );
 }
 
-/* Pricing cards pair up on desktop with the same slanted gap as SlantPair. The featured gradient
-   is vertical so the two blocks match where they overlap. */
+const pricingFills = ["bg-[linear-gradient(to_bottom,#d2692f,#b5532b_65%,#94421f)]", ctaGradient];
+
+// Starts 40% of its height higher, partly behind the card above, until the grid's --p passes 0.6. Then slides down into place.
+const slideFromAbove =
+  "pin:[--tuck:calc(1-clamp(0,(var(--p,1)-0.6)*1000,1))] pin:[transform:translateY(calc(var(--tuck)*-40%))_scale(calc(1-var(--tuck)*0.03))] pin:transition-transform pin:duration-1000 pin:ease-[cubic-bezier(0.3,0.2,0.1,1)]";
+
+// Same order as global.points: laptop, clock, rupee and dollar signs.
+const globalIcons = [
+  <path key="remote" d="M6 5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5A1.5 1.5 0 0 1 6 5ZM2 19h20" />,
+  <path key="time" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2" />,
+  <path key="currency" d="M2 5.5h8M2 9h8M2 5.5h2.5a3.5 3.5 0 0 1 0 7H2l6 6M21.5 8.2c-.5-1.4-1.8-2.2-3.5-2.2-2 0-3.5 1-3.5 2.8 0 4.2 7.3 2 7.3 6.2 0 1.9-1.6 3-3.8 3-1.9 0-3.3-.9-3.8-2.5M18 4v16" />,
+];
+
+// Shown only while the section's USD radio is checked, and the reverse.
+const usdOnly = "hidden group-has-[[value=usd]:checked]/pricing:inline";
+const inrOnly = "group-has-[[value=usd]:checked]/pricing:hidden";
+
+/* Two radios drawn like SlantPair. The section reads the checked one in CSS, so this needs no script. */
+function CurrencySwitch() {
+  return (
+    <fieldset>
+      <legend className="sr-only">Show prices in</legend>
+      <div className="flex gap-1.5">
+        {[
+          { value: "inr", label: "₹ INR", straight: "left-0 rounded-l-xl", slanted: "right-0 rounded-r-xl" },
+          { value: "usd", label: "$ USD", straight: "right-0 rounded-r-xl", slanted: "left-0 rounded-l-xl" },
+        ].map((c) => {
+          const fill = "bg-tile transition-colors group-hover/currency:bg-sand group-has-checked/currency:bg-ink";
+          return (
+            <label
+              key={c.value}
+              className="group/currency relative isolate flex h-12 w-26 cursor-pointer items-center justify-center rounded-xl text-sm font-medium text-ink outline-offset-4 outline-ink transition-colors has-checked:text-white has-focus-visible:outline-2"
+            >
+              <input type="radio" name="currency" value={c.value} defaultChecked={c.value === "inr"} className="sr-only" />
+              <span aria-hidden className={`absolute inset-y-0 -z-10 w-3/4 ${c.straight} ${fill}`} />
+              <span aria-hidden className={`absolute inset-y-0 -z-10 w-1/2 -skew-x-12 ${c.slanted} ${fill}`} />
+              {c.label}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/* Pricing cards pair up on desktop with the same slanted gap as SlantPair. The gradients are
+   vertical so the two blocks of a card match where they overlap. */
 function Pricing() {
   return (
-    <section id="pricing" data-panel className={`${panel} flex flex-col gap-14`}>
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-        <div className="max-w-md">
+    <section id="pricing" data-panel className={`group/pricing ${panel} flex flex-col gap-14`}>
+      <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
           <Heading muted="Clear ranges." strong="Clear boundaries." />
-          <p className="mt-5 text-sm leading-relaxed">{pricing.body}</p>
+          <p data-reveal className="mt-5 text-sm leading-relaxed">{pricing.body}</p>
         </div>
-        <aside className="rounded-2xl bg-tile p-6 lg:w-[24rem]">
-          <p className="text-sm font-semibold text-ink">{global.title}</p>
-          <p className="mt-2 text-sm leading-relaxed">{global.body}</p>
-          <p className="mt-4 text-xs text-muted">{global.points.join(" · ")}</p>
-        </aside>
+        <CurrencySwitch />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-3">
+      <div data-progress className="isolate grid gap-4 lg:auto-rows-fr lg:grid-cols-2 lg:gap-3">
         {pricing.items.map((p, i) => {
-          const featured = i === 0;
+          const featured = i < pricingFills.length;
           const left = i % 2 === 0;
-          const fill = featured ? "bg-[linear-gradient(to_bottom,#d2692f,#b5532b_65%,#94421f)]" : "bg-tile";
+          const fill = pricingFills[i] ?? "bg-tile";
           return (
             <article
               key={p.name}
-              className={`relative isolate flex flex-col p-7 lg:min-h-72 lg:p-9 ${left ? "lg:pr-18" : "lg:pl-18"} ${featured ? "text-white" : ""}`}
+              data-reveal="stacked"
+              className={`relative isolate flex flex-col p-7 lg:min-h-72 lg:p-9 ${left ? "lg:pr-18" : "lg:pl-18"} ${featured ? "z-10 text-white" : slideFromAbove} ${i === 0 ? "selection:bg-white selection:text-terracotta-600" : ""}`}
             >
               <span aria-hidden className="absolute inset-0 -z-10">
                 <span
@@ -344,12 +461,7 @@ function Pricing() {
                   className={`absolute inset-y-0 hidden w-1/2 -skew-x-12 lg:block ${left ? "right-0 rounded-r-3xl" : "left-0 rounded-l-3xl"} ${fill}`}
                 />
               </span>
-              <div className="flex items-start justify-between gap-4">
-                <h3 className={`text-lg font-semibold ${featured ? "text-white" : "text-ink"}`}>{p.name}</h3>
-                <span className="font-display text-lg font-bold opacity-30" aria-hidden>
-                  J
-                </span>
-              </div>
+              <h3 className={`text-lg font-semibold ${featured ? "text-white" : "text-ink"}`}>{p.name}</h3>
               <p className={`mt-1 text-xs ${featured ? "text-white/75" : "text-muted"}`}>{p.unit}</p>
               <ul className="mt-6 space-y-2.5 text-sm">
                 {p.notes.map((n) => (
@@ -359,62 +471,84 @@ function Pricing() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex items-end justify-between gap-3 pt-8">
-                <p className={`text-lg font-semibold tracking-tight whitespace-nowrap ${featured ? "text-white" : "text-ink"}`}>
-                  {p.price}
-                </p>
-                <a
-                  href="#contact"
-                  className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition ${
-                    featured ? "bg-white text-ink hover:bg-khaki-100" : "bg-ink text-white hover:bg-purple-700"
-                  }`}
-                >
-                  Enquire
-                </a>
-              </div>
+              <p className={`mt-auto pt-8 text-lg font-semibold tracking-tight whitespace-nowrap ${featured ? "text-white" : "text-ink"}`}>
+                <span className={inrOnly}>{p.price.inr}</span>
+                <span className={usdOnly}>{p.price.usd}</span>
+              </p>
             </article>
           );
         })}
+      </div>
+      <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <h3 data-reveal className="text-2xl leading-[1.1] font-semibold tracking-[-0.03em] md:text-3xl">
+          <span className="block text-ghost">{global.title.muted}</span>
+          <span className="block text-ink">{global.title.strong}</span>
+        </h3>
+        <ul className="grid gap-6 sm:grid-cols-3 sm:gap-8">
+          {global.points.map((p, i) => (
+            <li key={p.name} data-reveal>
+              <svg
+                viewBox="0 0 24 24"
+                className="-ml-0.5 size-8 fill-none stroke-ink stroke-1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                {globalIcons[i]}
+              </svg>
+              <p className="mt-4 font-semibold text-ink">{p.name}</p>
+              <p className="mt-1.5 text-sm leading-relaxed">{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor" aria-hidden>
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+    </svg>
+  );
+}
+
+/* The motion blur, glow and toning are baked into the photo. Only the grain is separate,
+   so it stays the same size on every screen. Everything sits along the bottom, below the faces. */
 function Contact() {
   return (
     <section
       id="contact"
       data-panel
-      className={`${panel} grid gap-12 pb-32 lg:grid-cols-2 lg:items-center lg:gap-[5vw]`}
+      className={`relative isolate ${gutter} flex min-h-svh flex-col justify-end gap-8 overflow-hidden pt-[44svh] pb-6 md:pb-10 lg:pt-28`}
     >
-      <div className="flex h-full flex-col justify-center gap-10">
-        <div>
-          <h2 className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl">
-            <span className="block text-ghost">Tell us what you need.</span>
-            <span className="block text-ink">We will take it</span>
-            <span className="block text-terracotta-600">from there.</span>
+      <Image src={studio} alt="" fill sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" className="-z-20 object-cover object-[17%_25%] lg:object-[50%_32%]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.7),rgb(0_0_0/0.4)_40%,transparent_65%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[url(/contact/grain.webp)] bg-size-[170px]" />
+
+      <div className="flex flex-col gap-8 text-white lg:flex-row lg:items-end lg:justify-between">
+        <div data-reveal>
+          <h2 className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl lg:text-6xl">
+            Tell us what you need. <br className="hidden sm:block" />
+            We will take it from there.
           </h2>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed">{getStarted.body}</p>
+          <p className="mt-4 text-lg leading-snug text-white/90">{getStarted.body}</p>
         </div>
-        <div className="max-w-md rounded-2xl bg-tile p-6 text-sm">
-          <p className="font-semibold text-ink">Prefer to talk now?</p>
-          <p className="mt-1">Message us on WhatsApp for a quick answer, or walk us through your project on a call.</p>
-          <div className="mt-5">
-            <SlantPair
-              links={[
-                { href: contact.whatsapp, label: "WhatsApp", tone: "dark" },
-                { href: contact.phoneHref, label: contact.phone, tone: "light" },
-              ]}
-            />
-          </div>
-          <a href={`mailto:${contact.email}`} className="mt-4 inline-block text-muted underline-offset-4 hover:underline">
+        <div data-reveal className="shrink-0">
+          <SlantPair
+            links={[
+              { href: contact.whatsapp, label: "WhatsApp", tone: "whatsapp", icon: <WhatsAppIcon /> },
+              { href: contact.phoneHref, label: contact.phone, tone: "ghost" },
+            ]}
+          />
+          <a href={`mailto:${contact.email}`} className="mt-3 inline-block py-1 font-medium underline-offset-4 hover:underline">
             {contact.email}
           </a>
         </div>
       </div>
-      <div className="rounded-3xl bg-ink p-7 shadow-2xl shadow-ink/20 md:p-9 lg:w-full lg:max-w-[30rem] lg:justify-self-end">
-        <p className="text-xs font-medium tracking-[0.2em] text-khaki-400 uppercase">{getStarted.eyebrow}</p>
-        <p className="mt-2 mb-6 text-xl font-semibold tracking-tight text-white">Get a Free Consultation</p>
+
+      <div data-reveal>
         <ContactForm />
       </div>
     </section>
@@ -426,13 +560,14 @@ export default function Home() {
     <SiteShell>
       <main>
         <Hero />
-        <ClientLogos />
         <Work />
+        <ClientLogos />
         <Services />
         <Manifesto />
-        <Process />
-        <Products />
+        {showProducts && <Products />}
         <Pricing />
+        <Process />
+        <Team />
         <Faq />
         <Contact />
       </main>
