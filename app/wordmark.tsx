@@ -71,7 +71,7 @@ void main() {
 // Fixed pseudo-random sizes, so every visit gets the same composition.
 const radii = Array.from({ length: COUNT }, (_, i) => 0.55 + 0.6 * ((i * 0.618) % 1));
 
-function startBubbles(canvas: HTMLCanvasElement) {
+function startBubbles(canvas: HTMLCanvasElement, reflection: HTMLCanvasElement | null) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
   const program = gl && fullscreenProgram(gl, FRAGMENT);
   if (!gl || !program) return null;
@@ -89,6 +89,18 @@ function startBubbles(canvas: HTMLCanvasElement) {
   let time = 8;
   let visible = false;
 
+  const mirror = reflection?.getContext("2d");
+  let mirroring = false;
+
+  // Copies the bottom strip of the light upside down. Must run straight after drawing, while the WebGL frame is still readable.
+  const reflect = () => {
+    if (!reflection || !mirror || !mirroring) return;
+    const { width, height } = reflection;
+    const strip = (canvas.width * height) / width;
+    mirror.setTransform(1, 0, 0, -1, 0, height);
+    mirror.drawImage(canvas, 0, canvas.height - strip, canvas.width, strip, 0, 0, width, height);
+  };
+
   const draw = () => {
     const bubbles = radii
       .map((r, i) => [
@@ -102,6 +114,7 @@ function startBubbles(canvas: HTMLCanvasElement) {
     gl.uniform4fv(uBubbles, data);
     gl.uniform2f(uCamera, camera.x, camera.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    reflect();
   };
 
   const tick = (now: number) => {
@@ -130,6 +143,7 @@ function startBubbles(canvas: HTMLCanvasElement) {
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uSize, canvas.width, canvas.height);
+    mirroring = !!reflection?.clientWidth; // hidden on phones
     draw();
   });
   resize.observe(canvas);
@@ -157,6 +171,9 @@ function startBubbles(canvas: HTMLCanvasElement) {
   };
 }
 
+const letters =
+  "flex justify-center text-[38cqw] leading-[0.76] font-semibold tracking-[-0.045em] whitespace-nowrap text-white select-none md:bg-white md:text-black md:mix-blend-screen";
+
 /**
  * JAIDE across the width, stopping short of the fixed menu button (44px plus a 24px gap), its letters opening onto soft, drifting gradient light. The text layer is
  * black on white and screen-blended, so white hides the canvas and black lets it through. Without
@@ -164,26 +181,42 @@ function startBubbles(canvas: HTMLCanvasElement) {
  *
  * On phones the letters would be too small for that, so the light fills an edge-to-edge panel instead,
  * with JAIDE in white at its base.
+ *
+ * From md up, a short, faint reflection sits under the letters, as if they stood on glass. It takes no
+ * layout space, and multiplies so its white never washes out the headline on short screens.
  */
 export function Wordmark() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const reflection = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (canvas.current) return startBubbles(canvas.current) ?? undefined;
+    if (canvas.current) return startBubbles(canvas.current, reflection.current) ?? undefined;
   }, []);
 
   return (
-    <div
-      data-wordmark
-      className="@container relative isolate overflow-hidden max-md:-mx-6 max-md:flex max-md:min-h-[70vw] max-md:flex-1 max-md:flex-col max-md:justify-end max-md:px-6 max-md:pb-6 md:mr-17"
-    >
-      {/* Inset at the sides and bottom so rounding never leaves a sliver of it outside the white layer. */}
-      <canvas ref={canvas} aria-hidden className="absolute top-0 left-0 size-full bg-ink md:left-0.5 md:h-[calc(100%-2px)] md:w-[calc(100%-4px)]" />
-      {/* The negative margin trims the space above the capitals, so they start at the very top of the box. */}
-      <p className="relative -mt-[0.026em] flex justify-center text-[38cqw] leading-[0.76] font-semibold tracking-[-0.045em] whitespace-nowrap text-white select-none md:bg-white md:text-black md:mix-blend-screen">
-        {/* Evens out the side bearings of J and E. */}
-        <span className="-translate-x-[0.02em]">JAIDE</span>
-      </p>
+    <div className="@container relative max-md:-mx-6 max-md:flex max-md:flex-1 max-md:flex-col md:mr-17">
+      <div
+        data-wordmark
+        className="@container relative isolate overflow-hidden max-md:flex max-md:min-h-[70vw] max-md:flex-1 max-md:flex-col max-md:justify-end max-md:px-6 max-md:pb-6"
+      >
+        {/* Inset at the sides and bottom so rounding never leaves a sliver of it outside the white layer. */}
+        <canvas ref={canvas} aria-hidden className="absolute top-0 left-0 size-full bg-ink md:left-0.5 md:h-[calc(100%-2px)] md:w-[calc(100%-4px)]" />
+        {/* The negative margin trims the space above the capitals, so they start at the very top of the box. */}
+        <p className={`relative -mt-[0.026em] ${letters}`}>
+          {/* Evens out the side bearings of J and E. */}
+          <span className="-translate-x-[0.02em]">JAIDE</span>
+        </p>
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-full -mt-[0.5cqw] h-[5cqw] overflow-hidden opacity-20 mix-blend-multiply blur-[1px] mask-b-from-0% mask-b-to-100% max-md:hidden"
+      >
+        {/* Same shape as the box above: 100cqw by 5cqw. */}
+        <canvas ref={reflection} width={400} height={20} className="absolute top-0 left-0.5 h-full w-[calc(100%-4px)] bg-ink" />
+        <p className={`relative -scale-y-100 ${letters}`}>
+          <span className="-translate-x-[0.02em]">JAIDE</span>
+        </p>
+      </div>
     </div>
   );
 }

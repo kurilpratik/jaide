@@ -1,6 +1,8 @@
 import Image from "next/image";
+import deepak from "../public/team/deepak.webp";
 import devansh from "../public/team/devansh.webp";
 import pratik from "../public/team/pratik.webp";
+import roopali from "../public/team/roopali.webp";
 import studio from "../public/contact/studio-haze.webp";
 import {
   about,
@@ -15,6 +17,7 @@ import {
   services,
   showProducts,
   team,
+  teamIntro,
 } from "./content";
 import { ClientLogos } from "./client-logos";
 import { ContactForm } from "./contact-form";
@@ -216,44 +219,52 @@ function Products() {
   );
 }
 
-const portraits = { devansh, pratik };
+const portraits = { devansh, pratik, deepak, roopali };
 
-/* The portraits are cut-outs with their scattered edges baked into the file, so the card shows through. */
+// Lifts the lower pair by 40% of a photo's height. Margins are measured in widths, so 40% x 1191/1086.
+const lowerRow = "md:row-start-2 md:-mt-[43.87%]";
+
+/* From tablet up, the first two people take the left half of one row and the next two the right half of the row below. */
 function Team() {
   return (
-    <section id="team" data-panel className={`relative ${gutter} flex flex-col items-center gap-10 py-12 lg:gap-12 lg:py-16`}>
-      <h2 data-reveal className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-ink md:text-5xl">Meet Jaide</h2>
-      <ul className="grid w-full max-w-[34rem] grid-cols-2 gap-4 sm:gap-7">
-        {team.map((m) => (
-          <li key={m.name} data-reveal className="group flex flex-col items-center text-center">
-            <div className="relative aspect-square w-full overflow-hidden rounded-[20%] border border-line bg-white">
+    <section id="team" data-panel className={`${panel} bg-cream flex flex-col gap-12 md:gap-16 lg:gap-24`}>
+      <div data-reveal className="grid gap-x-4 gap-y-6 md:grid-cols-4 lg:gap-x-5">
+        <h2 className="flex gap-[0.25em] text-5xl leading-none font-semibold tracking-[-0.035em] text-ink md:col-span-2 md:grid md:grid-cols-2 md:gap-x-4 lg:gap-x-5 lg:text-7xl">
+          <span>Jaide</span> <span>Lineup</span>
+        </h2>
+        <p className="max-w-sm leading-snug text-ink md:col-span-2 md:max-w-52 md:justify-self-end lg:max-w-sm">{teamIntro}</p>
+      </div>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-5">
+        {team.map((m, i) => (
+          <li key={m.name} data-reveal className={["", "", `md:col-start-3 ${lowerRow}`, `md:col-start-4 ${lowerRow}`][i]}>
+            <div className="relative aspect-[1086/1191] overflow-hidden bg-sand">
               <Image
                 src={portraits[m.photo]}
                 alt={`Portrait of ${m.name}`}
                 fill
-                sizes="(min-width: 640px) 258px, 45vw"
-                className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+                sizes="(min-width: 768px) 22vw, 45vw"
+                className="object-cover"
               />
             </div>
-            <h3 className="mt-6 text-xl leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-2xl">{m.name}</h3>
-            <span aria-hidden className="relative my-4 h-px w-14 bg-line">
-              <span className="absolute top-1/2 left-1/2 size-1 -translate-1/2 rounded-full bg-ink" />
-            </span>
-            <p className="text-ink sm:text-lg">{m.title}</p>
-            <p className="mt-1 text-sm text-muted sm:text-base">{m.quote}</p>
-            {m.linkedin && (
-              <a
-                href={m.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${m.name} on LinkedIn`}
-                className="mt-5 grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
-                  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
-                </svg>
-              </a>
-            )}
+            <div className="mt-3 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="leading-snug font-medium text-ink">{m.name}</h3>
+                <p className="mt-0.5 text-sm leading-snug text-muted">{m.title}</p>
+              </div>
+              {m.linkedin && (
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${m.name} on LinkedIn`}
+                  className="-mt-2.5 -mr-3.5 grid size-11 shrink-0 place-items-center text-ink transition-colors hover:text-terracotta-600 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+                  </svg>
+                </a>
+              )}
+            </div>
           </li>
         ))}
       </ul>

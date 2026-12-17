@@ -18,7 +18,7 @@ export const nav = [
 ];
 
 export const hero = {
-  lines: ["A studio for design", "and technology"],
+  lines: ["AI first studio for", "design & technology"],
   tagline: "Crafting websites, software, brands, marketing and AI automation",
   tags: ["Websites", "Digital Marketing", "AI Automation", "Custom Software"],
 };
@@ -191,18 +191,16 @@ export const process = {
   ],
 };
 
-type TeamMember = { name: string; title: string; photo: "devansh" | "pratik"; quote: string; linkedin?: string };
+type TeamMember = { name: string; title: string; photo: "devansh" | "pratik" | "deepak" | "roopali"; linkedin?: string };
+
+export const teamIntro = "The senior advisors who guide Jaide, and the people who lead its design and engineering.";
 
 // The LinkedIn link only shows for people who have one here.
 export const team: TeamMember[] = [
-  { name: "Devansh Saha", title: "Founder and CEO", photo: "devansh", quote: "Ctrl+Alt+Design" },
-  {
-    name: "Pratik Kuril",
-    title: "CTO",
-    photo: "pratik",
-    quote: "Logic and Imagination",
-    linkedin: "https://www.linkedin.com/in/kurilpratik",
-  },
+  { name: "Deepak Kumar Saha", title: "Senior Advisor & Mentor", photo: "deepak" },
+  { name: "Roopali Saha", title: "Non-Executive Director (PR & Brand Advisory)", photo: "roopali" },
+  { name: "Devansh Saha", title: "Founder and CEO", photo: "devansh" },
+  { name: "Pratik Kuril", title: "CTO", photo: "pratik", linkedin: "https://www.linkedin.com/in/kurilpratik" },
 ];
 
 export const faq = {
