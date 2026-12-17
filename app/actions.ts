@@ -3,6 +3,7 @@
 import { getDb } from "@/db";
 import { enquiries } from "@/db/schema";
 import { getStarted } from "./content";
+import { sendEnquiryEmail } from "./enquiry-email";
 
 export type EnquiryResult = "saved" | "invalid" | "failed";
 
@@ -28,10 +29,17 @@ export async function saveEnquiry(data: FormData): Promise<EnquiryResult> {
 
   try {
     await getDb().insert(enquiries).values({ name, email, service });
-    return "saved";
   } catch (error) {
     // Drizzle's message includes the query parameters, so log only the cause.
     console.error("Could not save enquiry:", error instanceof Error ? (error.cause ?? error.name) : "unknown error");
     return "failed";
   }
+
+  // The enquiry is already stored, so a failed email must not prompt a resubmission.
+  try {
+    await sendEnquiryEmail({ name, email, service });
+  } catch (error) {
+    console.error("Could not email enquiry:", error instanceof Error ? error.message : "unknown error");
+  }
+  return "saved";
 }
