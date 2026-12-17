@@ -69,6 +69,14 @@ export const caseStudies = {
   title: "Real work for real businesses.",
   items: [
     {
+      slug: "sbac-law",
+      client: "SBAC Law",
+      meta: "India",
+      tags: ["Law Firm Website", "Responsive Design"],
+      body: "A website for a boutique law firm in New Delhi working in disputes, special situations and insolvency, presenting its practice areas, team and published writing.",
+      href: "https://sbaclaw.com/",
+    },
+    {
       slug: "someofriti",
       client: "someofriti",
       meta: "",

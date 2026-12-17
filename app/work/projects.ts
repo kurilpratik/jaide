@@ -13,6 +13,13 @@ import nestoryDesktop from "../../public/work/nestory-desktop.png";
 import nestoryMobile from "../../public/work/nestory-mobile.png";
 import nestoryServices from "../../public/work/nestory-services.webp";
 import nestoryVerify from "../../public/work/nestory-verify.webp";
+import sbacLawContact from "../../public/work/sbaclaw-contact.webp";
+import sbacLawHome from "../../public/work/sbaclaw-home.webp";
+import sbacLawHomePractice from "../../public/work/sbaclaw-home-practice.webp";
+import sbacLawMobile from "../../public/work/sbaclaw-mobile.webp";
+import sbacLawPracticeList from "../../public/work/sbaclaw-practice-list.webp";
+import sbacLawPublications from "../../public/work/sbaclaw-publications.webp";
+import sbacLawTeam from "../../public/work/sbaclaw-team.webp";
 import someofritiAbout from "../../public/work/someofriti-about.webp";
 import someofritiCaseStudy from "../../public/work/someofriti-case-study.webp";
 import someofritiHome from "../../public/work/someofriti-home.webp";
@@ -50,6 +57,46 @@ type ProjectPage = {
 
 // Keyed by the slug in content.ts, which holds the description, tags and link.
 const pages: Record<string, ProjectPage> = {
+  "sbac-law": {
+    name: "SBAC Law",
+    client: "SBAC Law",
+    location: "New Delhi, India",
+    statement: "A law firm that chooses its words carefully, on a website that does the same.",
+    color: "#061c23",
+    dark: true,
+    desktop: sbacLawHome,
+    mobile: sbacLawMobile,
+    shots: [
+      {
+        image: sbacLawHomePractice,
+        title: "Practice areas on the homepage",
+        body: "Three colour-coded cards that open on hover to say what the firm does in each.",
+        wide: true,
+      },
+      {
+        image: sbacLawPracticeList,
+        title: "Practice areas",
+        body: "Five numbered areas that open in place to show the firm’s experience in each.",
+      },
+      {
+        image: sbacLawTeam,
+        title: "Team",
+        body: "Portraits set in a grid, each leading to the lawyer’s full profile.",
+      },
+      {
+        image: sbacLawPublications,
+        title: "Publications",
+        body: "Articles by the firm’s lawyers, each with its author, date and the paper it ran in.",
+        wide: true,
+      },
+      {
+        image: sbacLawContact,
+        title: "Connect",
+        body: "A map to the office in Neeti Bagh sits beside a short enquiry form.",
+        wide: true,
+      },
+    ],
+  },
   someofriti: {
     name: "someofriti",
     client: "Riti Wig",
