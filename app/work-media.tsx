@@ -9,6 +9,11 @@ import nestoryMobile from "../public/work/nestory-mobile.png";
 import nestoryAbout from "../public/work/nestory-about.webp";
 import nestoryCategories from "../public/work/nestory-categories.webp";
 import nestoryServices from "../public/work/nestory-services.webp";
+import sbacLawContact from "../public/work/sbaclaw-contact.webp";
+import sbacLawDesktop from "../public/work/sbaclaw-desktop.webp";
+import sbacLawHomePractice from "../public/work/sbaclaw-home-practice.webp";
+import sbacLawMobile from "../public/work/sbaclaw-mobile.webp";
+import sbacLawPublications from "../public/work/sbaclaw-publications.webp";
 import someofriti from "../public/work/someofriti.webp";
 import someofritiAbout from "../public/work/someofriti-about.webp";
 import someofritiCaseStudy from "../public/work/someofriti-case-study.webp";
@@ -59,6 +64,10 @@ function TrainingWorldMedia() {
   return <SiteMedia name="Training World" desktop={trainingWorldDesktop} mobile={trainingWorldMobile} />;
 }
 
+function SbacLawMedia() {
+  return <SiteMedia name="SBAC Law" desktop={sbacLawDesktop} mobile={sbacLawMobile} />;
+}
+
 function SomeofritiMedia() {
   return (
     <Image
@@ -71,6 +80,7 @@ function SomeofritiMedia() {
 }
 
 export const workMedia: Record<string, () => React.JSX.Element> = {
+  "SBAC Law": SbacLawMedia,
   "Nestory Real Estate & Investment": NestoryMedia,
   someofriti: SomeofritiMedia,
   "Eastbound Group": EastboundMedia,
@@ -78,6 +88,7 @@ export const workMedia: Record<string, () => React.JSX.Element> = {
 };
 
 const workShots: Record<string, StaticImageData[]> = {
+  "SBAC Law": [sbacLawHomePractice, sbacLawPublications, sbacLawContact],
   "Nestory Real Estate & Investment": [nestoryCategories, nestoryAbout, nestoryServices],
   someofriti: [someofritiProjects, someofritiCaseStudy, someofritiAbout],
   "Eastbound Group": [eastboundDestinations, eastboundAbout, eastboundExperiences],

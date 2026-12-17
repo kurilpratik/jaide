@@ -49,7 +49,7 @@ export function SiteMenu({
           aria-label="Open menu"
           aria-haspopup="dialog"
           onClick={() => dialog.current?.showModal()}
-          className={`${roundButton} pointer-events-auto bg-ink text-white ring-1 ring-white/40 outline-ink hover:bg-terracotta-600`}
+          className={`${roundButton} pointer-events-auto bg-ink text-white ring-1 ring-white/40 outline-ink`}
         >
           <svg viewBox="0 0 20 20" className="size-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
             <path d="M2.5 7h15" />
