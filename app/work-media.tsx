@@ -4,11 +4,10 @@ import eastboundMobile from "../public/work/eastbound-mobile.webp";
 import eastboundAbout from "../public/work/eastbound-about.webp";
 import eastboundDestinations from "../public/work/eastbound-destinations.webp";
 import eastboundExperiences from "../public/work/eastbound-experiences.webp";
-import nestoryDesktop from "../public/work/nestory-desktop.png";
-import nestoryMobile from "../public/work/nestory-mobile.png";
-import nestoryAbout from "../public/work/nestory-about.webp";
-import nestoryCategories from "../public/work/nestory-categories.webp";
-import nestoryServices from "../public/work/nestory-services.webp";
+import nestoryCard from "../public/work/nestory-card.webp";
+import nestoryListing from "../public/work/nestory-listing.webp";
+import nestoryReach from "../public/work/nestory-reach.webp";
+import nestoryWebsite from "../public/work/nestory-website.webp";
 import sbacLawContact from "../public/work/sbaclaw-contact.webp";
 import sbacLawDesktop from "../public/work/sbaclaw-desktop.webp";
 import sbacLawHomePractice from "../public/work/sbaclaw-home-practice.webp";
@@ -61,7 +60,14 @@ function SiteMedia({ name, desktop, mobile }: { name: string; desktop: StaticIma
 }
 
 function NestoryMedia() {
-  return <SiteMedia name="Nestory Real Estate" desktop={nestoryDesktop} mobile={nestoryMobile} />;
+  return (
+    <Image
+      src={nestoryCard}
+      alt="Nestory Real Estate social posts and website on a phone"
+      sizes="(min-width: 1024px) 62vw, 90vw"
+      className="h-full w-full object-cover"
+    />
+  );
 }
 
 function EastboundMedia() {
@@ -123,7 +129,7 @@ const workShots: Record<string, StaticImageData[]> = {
   "UP Open Golf Tournament": [upOpenCampaign, upOpenSignage, upOpenPrize],
   "Travways Tours": [travwaysConversation, travwaysMilestone, travwaysFeeds],
   "SBAC Law": [sbacLawHomePractice, sbacLawPublications, sbacLawContact],
-  "Nestory Real Estate & Investment": [nestoryCategories, nestoryAbout, nestoryServices],
+  "Nestory Real Estate & Investment": [nestoryReach, nestoryWebsite, nestoryListing],
   someofriti: [someofritiProjects, someofritiCaseStudy, someofritiAbout],
   "Eastbound Group": [eastboundDestinations, eastboundAbout, eastboundExperiences],
   "Training World": [trainingWorldSpace, trainingWorldAbout, trainingWorldGallery],

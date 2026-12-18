@@ -9,7 +9,11 @@ import eastboundServices from "../../public/work/eastbound-services.webp";
 import nestoryAbout from "../../public/work/nestory-about.webp";
 import nestoryCategories from "../../public/work/nestory-categories.webp";
 import nestoryContact from "../../public/work/nestory-contact.webp";
-import nestoryDesktop from "../../public/work/nestory-desktop.png";
+import nestoryHero from "../../public/work/nestory-hero.webp";
+import nestoryListing from "../../public/work/nestory-listing.webp";
+import nestoryReach from "../../public/work/nestory-reach.webp";
+import nestoryTrust from "../../public/work/nestory-trust.webp";
+import nestoryWebsite from "../../public/work/nestory-website.webp";
 import nestoryMobile from "../../public/work/nestory-mobile.png";
 import nestoryServices from "../../public/work/nestory-services.webp";
 import nestoryVerify from "../../public/work/nestory-verify.webp";
@@ -293,12 +297,36 @@ const pages: Record<string, ProjectPage> = {
     name: "Nestory",
     client: "Nestory Real Estate & Investment",
     location: "India",
-    statement: "A property website that puts the paperwork before the price.",
+    statement: "A property website that puts the paperwork before the price, and social posts that bring buyers and sellers to it.",
     color: "#2b211b",
     dark: true,
-    desktop: nestoryDesktop,
+    desktop: nestoryHero,
     mobile: nestoryMobile,
+    desktopAlt: "Nestory Real Estate Instagram posts on a dark brown background",
+    mobileAlt: "The thenestoryrealestate.com homepage on a phone",
     shots: [
+      {
+        image: nestoryWebsite,
+        title: "Website",
+        body: "thenestoryrealestate.com in charcoal and gold, with property categories, RERA checks and separate enquiries for buyers and sellers.",
+        wide: true,
+      },
+      {
+        image: nestoryReach,
+        title: "Seller and buyer campaigns",
+        body: "Boosted posts asking Lucknow owners to list with Nestory, viewed 117K and 59.4K times.",
+        wide: true,
+      },
+      {
+        image: nestoryListing,
+        title: "Property listing",
+        body: "A plot near Sushant Golf City with its location, area and asking price on one post, viewed 51.2K times.",
+      },
+      {
+        image: nestoryTrust,
+        title: "Brand posts",
+        body: "Posts on verified opportunities, personal advice and transparent guidance keep the feed about trust as well as listings.",
+      },
       {
         image: nestoryAbout,
         title: "About",
