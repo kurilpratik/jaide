@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
 import { caseStudies } from "./content";
 import { workMedia, WorkShots } from "./work-media";
@@ -128,6 +129,7 @@ export function WorkGallery({ children }: { children: React.ReactNode }) {
                 data-reveal="grow"
                 href={`/work/${item.slug}`}
                 onFocus={(e) => reveal(e.currentTarget)}
+                onClick={() => posthog.capture("work_project_opened", { client: item.client, slug: item.slug })}
                 className="group relative aspect-[1.4] w-full max-w-3xl md:w-[86vw] shrink-0 snap-start overflow-hidden rounded-3xl bg-tile text-left outline-offset-4 pin:aspect-auto pin:h-(--card-h) pin:w-(--card-w) pin:max-w-none"
                 aria-label={`${item.client} project`}
               >

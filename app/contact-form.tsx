@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import posthog from "posthog-js";
 import { saveEnquiry, type EnquiryResult } from "./actions";
 import { contact, getStarted } from "./content";
 
@@ -35,6 +36,12 @@ export function ContactForm() {
     startTransition(async () => {
       const outcome = await saveEnquiry(data).catch((): EnquiryResult => "failed");
       setResult(outcome);
+      const service = typeof data.get("service") === "string" ? (data.get("service") as string) : undefined;
+      if (outcome === "saved") {
+        posthog.capture("enquiry_submitted", { service });
+      } else {
+        posthog.capture("enquiry_submission_failed", { service, reason: outcome });
+      }
       if (outcome === "saved") form.reset();
     });
   }
