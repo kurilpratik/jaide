@@ -38,6 +38,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
+  const medium = project.medium ?? "website";
   const next = projects[(index + 1) % projects.length];
 
   const facts = [
@@ -53,7 +54,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       {
         "@type": "CreativeWork",
         "@id": `${url}#work`,
-        name: `${project.name} website`,
+        name: `${project.name} ${medium}`,
         description: project.body,
         url,
         image: `${url}/opengraph-image`,
@@ -86,10 +87,17 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <p className="motion-safe:animate-settle max-w-[46ch] [--rise-delay:250ms] text-lg leading-relaxed text-pretty md:text-xl">{project.body}</p>
               <div className="motion-safe:animate-settle mt-8 [--rise-delay:340ms]">
                 <SlantPair
-                  links={[
-                    { href: project.href, label: "Open the website", tone: "dark" },
-                    { href: "/#contact", label: "Start a project", tone: "sand" },
-                  ]}
+                  links={
+                    project.href
+                      ? [
+                          { href: project.href, label: project.linkLabel ?? "Open the website", tone: "dark" },
+                          { href: "/#contact", label: "Start a project", tone: "sand" },
+                        ]
+                      : [
+                          { href: "/#contact", label: "Start a project", tone: "dark" },
+                          { href: "/#work", label: "See more work", tone: "sand" },
+                        ]
+                  }
                 />
               </div>
             </div>
@@ -119,31 +127,33 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <h2 data-reveal className="max-w-[24ch] text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.4vw]">
             {project.statement}
           </h2>
-          <div className="relative mt-12 pb-[12%] md:mt-20 md:pb-[6%]">
+          <div className={`relative mt-12 md:mt-20 ${project.mobile ? "pb-[12%] md:pb-[6%]" : ""}`}>
             <Image
               src={project.desktop}
-              alt={`${project.name} website homepage`}
+              alt={project.desktopAlt ?? `${project.name} website homepage`}
               preload
               data-reveal="grow"
-              sizes="(min-width: 768px) 76vw, 90vw"
-              className="h-auto w-full rounded-xl shadow-2xl ring-1 shadow-black/25 ring-white/15 md:w-[86%] md:rounded-2xl"
+              sizes={project.mobile ? "(min-width: 768px) 76vw, 90vw" : "90vw"}
+              className={`h-auto w-full rounded-xl shadow-2xl ring-1 shadow-black/25 ring-white/15 md:rounded-2xl ${project.mobile ? "md:w-[86%]" : ""}`}
             />
-            <Image
-              src={project.mobile}
-              alt={`${project.name} website on a phone`}
-              sizes="(min-width: 768px) 20vw, 27vw"
-              className="phone-drift absolute right-0 bottom-0 h-auto w-[28%] rounded-xl shadow-2xl ring-4 shadow-black/40 ring-neutral-800 md:w-[22%] md:rounded-3xl md:ring-6"
-            />
+            {project.mobile && (
+              <Image
+                src={project.mobile}
+                alt={project.mobileAlt ?? `${project.name} website on a phone`}
+                sizes="(min-width: 768px) 20vw, 27vw"
+                className="phone-drift absolute right-0 bottom-0 h-auto w-[28%] rounded-xl shadow-2xl ring-4 shadow-black/40 ring-neutral-800 md:w-[22%] md:rounded-3xl md:ring-6"
+              />
+            )}
           </div>
         </section>
 
-        <section aria-label="Selected sections of the website" className={`${gutter} py-20 lg:py-32`}>
+        <section aria-label={`Selected sections of the ${medium}`} className={`${gutter} py-20 lg:py-32`}>
           <div className="grid gap-x-5 gap-y-14 md:grid-cols-2 lg:gap-y-20">
             {project.shots.map((shot) => (
               <figure key={shot.title} data-reveal className={shot.wide ? "md:col-span-2" : ""}>
                 <Image
                   src={shot.image}
-                  alt={`${shot.title} on the ${project.name} website`}
+                  alt={`${shot.title} on the ${project.name} ${medium}`}
                   sizes={shot.wide ? "90vw" : "(min-width: 768px) 45vw, 90vw"}
                   className="aspect-[1.4] h-auto w-full rounded-xl object-cover object-top ring-1 ring-ink/10 md:rounded-2xl"
                 />
