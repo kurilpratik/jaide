@@ -1,3 +1,24 @@
+// Used by metadata, the sitemap and the structured data Google reads. Keep the name, address,
+// phone and hours identical to the Google Business Profile.
+export const site = {
+  url: "https://jaideecotech.com",
+  name: "Jaide Ecotech",
+  legalName: "Jaide Ecotech Pvt Ltd",
+  title: "Jaide Ecotech | Web, Software & AI Agency in Lucknow, India",
+  description:
+    "Jaide Ecotech is a design and technology studio in Lucknow building websites, custom software, CRM and ERP, branding, digital marketing and WhatsApp and AI automation.",
+  founder: "Devansh Saha",
+  googleBusiness: "https://share.google/NiFzXkyF73SJr0G7m",
+  hours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
+  address: {
+    street: "5/99 Vikas Khand, Gomti Nagar",
+    locality: "Lucknow",
+    region: "Uttar Pradesh",
+    postalCode: "226010",
+    country: "IN",
+  },
+};
+
 export const contact = {
   phone: "+91-9695660637",
   phoneHref: "tel:+919695660637",

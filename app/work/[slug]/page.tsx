@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "../../site-footer";
 import { SiteShell } from "../../site-shell";
 import { SlantPair } from "../../slant-pair";
+import { site } from "../../content";
+import { businessId, JsonLd } from "../../structured-data";
 import { projects } from "../projects";
 
 const gutter = "px-6 md:px-12 lg:px-[6vw]";
@@ -20,7 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: `${project.name} | Jaide Ecotech`, description: project.body };
+  const title = `${project.name} case study`;
+  const url = `/work/${project.slug}`;
+  return {
+    title,
+    description: project.body,
+    alternates: { canonical: url },
+    openGraph: { type: "article", locale: "en_IN", url, siteName: site.name, title, description: project.body },
+    twitter: { card: "summary_large_image", title, description: project.body },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -36,8 +46,36 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     { label: "Location", value: [project.location] },
   ];
 
+  const url = `${site.url}/work/${project.slug}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: `${project.name} website`,
+        description: project.body,
+        url,
+        image: `${url}/opengraph-image`,
+        keywords: project.tags.join(", "),
+        creator: { "@id": businessId },
+        sourceOrganization: { "@id": businessId },
+        about: { "@type": "Organization", name: project.client, url: project.href },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+          { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <SiteShell barAlwaysShown>
+      <JsonLd data={structuredData} />
       <main>
         <section className={`${gutter} pt-32 pb-14 lg:pt-40 lg:pb-20`}>
           <h1 className="motion-safe:animate-slant-wipe -ml-[0.04em] w-fit text-[clamp(2.75rem,5.6vw,6.5rem)] leading-none font-semibold tracking-[-0.05em] text-balance text-ink">
