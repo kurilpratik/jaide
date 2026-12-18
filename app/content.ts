@@ -18,7 +18,7 @@ export const nav = [
 ];
 
 export const hero = {
-  lines: ["AI first studio for", "design & technology"],
+  lines: ["A studio for design", "and technology"],
   tagline: "Crafting websites, software, brands, marketing and AI automation",
   tags: ["Websites", "Digital Marketing", "AI Automation", "Custom Software"],
 };
