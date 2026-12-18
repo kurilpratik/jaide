@@ -15,6 +15,14 @@ import sbacLawHomePractice from "../public/work/sbaclaw-home-practice.webp";
 import sbacLawMobile from "../public/work/sbaclaw-mobile.webp";
 import sbacLawPublications from "../public/work/sbaclaw-publications.webp";
 import someofriti from "../public/work/someofriti.webp";
+import upOpenCampaign from "../public/work/upopen-campaign.webp";
+import upOpenCard from "../public/work/upopen-card.webp";
+import upOpenPrize from "../public/work/upopen-prize.webp";
+import upOpenSignage from "../public/work/upopen-signage.webp";
+import travwaysCard from "../public/work/travways-card.webp";
+import travwaysConversation from "../public/work/travways-conversation.webp";
+import travwaysFeeds from "../public/work/travways-feeds.webp";
+import travwaysMilestone from "../public/work/travways-milestone.webp";
 import someofritiAbout from "../public/work/someofriti-about.webp";
 import someofritiCaseStudy from "../public/work/someofriti-case-study.webp";
 import someofritiProjects from "../public/work/someofriti-projects.webp";
@@ -68,6 +76,28 @@ function SbacLawMedia() {
   return <SiteMedia name="SBAC Law" desktop={sbacLawDesktop} mobile={sbacLawMobile} />;
 }
 
+function UpOpenMedia() {
+  return (
+    <Image
+      src={upOpenCard}
+      alt="UP Open Golf Tournament social posts on deep green"
+      sizes="(min-width: 1024px) 62vw, 90vw"
+      className="h-full w-full object-cover"
+    />
+  );
+}
+
+function TravwaysMedia() {
+  return (
+    <Image
+      src={travwaysCard}
+      alt="Travways Tours LinkedIn posts, with the founder's profile on a phone"
+      sizes="(min-width: 1024px) 62vw, 90vw"
+      className="h-full w-full object-cover"
+    />
+  );
+}
+
 function SomeofritiMedia() {
   return (
     <Image
@@ -81,6 +111,8 @@ function SomeofritiMedia() {
 
 export const workMedia: Record<string, () => React.JSX.Element> = {
   "SBAC Law": SbacLawMedia,
+  "UP Open Golf Tournament": UpOpenMedia,
+  "Travways Tours": TravwaysMedia,
   "Nestory Real Estate & Investment": NestoryMedia,
   someofriti: SomeofritiMedia,
   "Eastbound Group": EastboundMedia,
@@ -88,6 +120,8 @@ export const workMedia: Record<string, () => React.JSX.Element> = {
 };
 
 const workShots: Record<string, StaticImageData[]> = {
+  "UP Open Golf Tournament": [upOpenCampaign, upOpenSignage, upOpenPrize],
+  "Travways Tours": [travwaysConversation, travwaysMilestone, travwaysFeeds],
   "SBAC Law": [sbacLawHomePractice, sbacLawPublications, sbacLawContact],
   "Nestory Real Estate & Investment": [nestoryCategories, nestoryAbout, nestoryServices],
   someofriti: [someofritiProjects, someofritiCaseStudy, someofritiAbout],

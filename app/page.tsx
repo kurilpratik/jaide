@@ -23,6 +23,7 @@ import { ClientLogos } from "./client-logos";
 import { ContactForm } from "./contact-form";
 import { SiteFooter } from "./site-footer";
 import { SiteShell } from "./site-shell";
+import { faqPage, JsonLd } from "./structured-data";
 import { ctaGradient, SlantButton, SlantPair } from "./slant-pair";
 import { Wordmark } from "./wordmark";
 import { WorkGallery } from "./work-gallery";
@@ -569,6 +570,7 @@ function Contact() {
 export default function Home() {
   return (
     <SiteShell>
+      <JsonLd data={faqPage} />
       <main>
         <Hero />
         <Work />

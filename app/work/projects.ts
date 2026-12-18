@@ -21,6 +21,23 @@ import sbacLawPracticeList from "../../public/work/sbaclaw-practice-list.webp";
 import sbacLawPublications from "../../public/work/sbaclaw-publications.webp";
 import sbacLawTeam from "../../public/work/sbaclaw-team.webp";
 import someofritiAbout from "../../public/work/someofriti-about.webp";
+import upOpenBeyond from "../../public/work/upopen-beyond.webp";
+import upOpenBrochure from "../../public/work/upopen-brochure.webp";
+import upOpenCampaign from "../../public/work/upopen-campaign.webp";
+import upOpenHero from "../../public/work/upopen-hero.webp";
+import upOpenInvitation from "../../public/work/upopen-invitation.webp";
+import upOpenPrize from "../../public/work/upopen-prize.webp";
+import upOpenSignage from "../../public/work/upopen-signage.webp";
+import upOpenMobile from "../../public/work/upopen-mobile.webp";
+import upOpenWebsite from "../../public/work/upopen-website.webp";
+import travwaysConversation from "../../public/work/travways-conversation.webp";
+import travwaysExperience from "../../public/work/travways-experience.webp";
+import travwaysFeeds from "../../public/work/travways-feeds.webp";
+import travwaysIncentive from "../../public/work/travways-incentive.webp";
+import travwaysMice from "../../public/work/travways-mice.webp";
+import travwaysMilestone from "../../public/work/travways-milestone.webp";
+import travwaysMobile from "../../public/work/travways-mobile.webp";
+import travwaysWall from "../../public/work/travways-wall.webp";
 import someofritiCaseStudy from "../../public/work/someofriti-case-study.webp";
 import someofritiHome from "../../public/work/someofriti-home.webp";
 import someofritiMobile from "../../public/work/someofriti-mobile.webp";
@@ -51,12 +68,71 @@ type ProjectPage = {
   color: string;
   dark: boolean;
   desktop: StaticImageData;
-  mobile: StaticImageData;
+  /** Shown on a phone over the desktop image. Leave out for work that has no phone view. */
+  mobile?: StaticImageData;
   shots: Shot[];
+  /** What the work lives on, as in "the Travways LinkedIn page". Defaults to "website". */
+  medium?: string;
+  /** Label for the link to the live work. Defaults to "Open the website". */
+  linkLabel?: string;
+  desktopAlt?: string;
+  mobileAlt?: string;
 };
 
 // Keyed by the slug in content.ts, which holds the description, tags and link.
 const pages: Record<string, ProjectPage> = {
+  "up-open-golf": {
+    name: "UP Open Golf",
+    client: "UP Open Golf Tournament",
+    location: "Lucknow, India",
+    statement: "Championship greens and Lucknow's heritage, carried across every poster, post and standee.",
+    color: "#12321f",
+    dark: true,
+    desktop: upOpenHero,
+    mobile: upOpenMobile,
+    desktopAlt: "UP Open Golf Tournament posters on a cream background",
+    mobileAlt: "The upopengolf.com homepage on a phone",
+    shots: [
+      {
+        image: upOpenWebsite,
+        title: "Website",
+        body: "upopengolf.com carries the same green and gold, with packages, teams, results and a gallery for the Lucknow edition.",
+        wide: true,
+      },
+      {
+        image: upOpenCampaign,
+        title: "Social campaign",
+        body: "Square posts that pair the course with Lucknow's monuments, each ending on the dates and venue.",
+        wide: true,
+      },
+      {
+        image: upOpenPrize,
+        title: "Prize money",
+        body: "Ten prizes, the format of play and the dinner, set out on one watercolour poster.",
+      },
+      {
+        image: upOpenInvitation,
+        title: "Prize night invitation",
+        body: "An invitation to the prize distribution, naming the chief guests and the club's office bearers.",
+      },
+      {
+        image: upOpenSignage,
+        title: "Venue signage",
+        body: "A 14 by 2 ft banner and two 10 by 2 ft standees for the club, carrying every partner's logo.",
+        wide: true,
+      },
+      {
+        image: upOpenBrochure,
+        title: "Event brochure",
+        body: "Packages, excursions and contacts for visiting golfers on one sheet.",
+      },
+      {
+        image: upOpenBeyond,
+        title: "Beyond the 18th hole",
+        body: "The weekend sold as golf, hospitality, networking and culture together.",
+      },
+    ],
+  },
   "sbac-law": {
     name: "SBAC Law",
     client: "SBAC Law",
@@ -94,6 +170,54 @@ const pages: Record<string, ProjectPage> = {
         title: "Connect",
         body: "A map to the office in Neeti Bagh sits beside a short enquiry form.",
         wide: true,
+      },
+    ],
+  },
+  travways: {
+    name: "Travways Tours",
+    client: "Travways Tours",
+    location: "India",
+    statement: "Posts that start conversations with the people who plan corporate travel.",
+    color: "#0f2f75",
+    dark: true,
+    desktop: travwaysWall,
+    mobile: travwaysMobile,
+    medium: "LinkedIn page",
+    linkLabel: "View on LinkedIn",
+    desktopAlt: "A wall of Travways Tours LinkedIn posts",
+    mobileAlt: "Gaurav Arora's LinkedIn activity on a phone",
+    shots: [
+      {
+        image: travwaysConversation,
+        title: "Conversation starters",
+        body: "Posts that ask planners a question, from choosing a sales kickoff format to who still runs the dealer meet in-house.",
+        wide: true,
+      },
+      {
+        image: travwaysMilestone,
+        title: "Proof in numbers",
+        body: "A milestone post that puts the company's track record and a client's words on one dark, event-lit card.",
+      },
+      {
+        image: travwaysExperience,
+        title: "Since 2007",
+        body: "Years in business and travellers handled, turned into the reason to get the details right.",
+      },
+      {
+        image: travwaysFeeds,
+        title: "One design, two feeds",
+        body: "Each design is made for LinkedIn first, and also runs on the Travways Instagram.",
+        wide: true,
+      },
+      {
+        image: travwaysIncentive,
+        title: "Incentive tours",
+        body: "Venues and conference halls set together to sell travel as a reward.",
+      },
+      {
+        image: travwaysMice,
+        title: "Integrated MICE",
+        body: "Meetings, incentives, conferences and events presented as one service with one partner.",
       },
     ],
   },

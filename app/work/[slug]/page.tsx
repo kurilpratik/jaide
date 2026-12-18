@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "../../site-footer";
 import { SiteShell } from "../../site-shell";
 import { SlantPair } from "../../slant-pair";
+import { site } from "../../content";
+import { businessId, JsonLd } from "../../structured-data";
 import { projects } from "../projects";
 
 const gutter = "px-6 md:px-12 lg:px-[6vw]";
@@ -20,7 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: `${project.name} | Jaide Ecotech`, description: project.body };
+  const title = `${project.name} case study`;
+  const url = `/work/${project.slug}`;
+  return {
+    title,
+    description: project.body,
+    alternates: { canonical: url },
+    openGraph: { type: "article", locale: "en_IN", url, siteName: site.name, title, description: project.body },
+    twitter: { card: "summary_large_image", title, description: project.body },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -28,6 +38,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
+  const medium = project.medium ?? "website";
   const next = projects[(index + 1) % projects.length];
 
   const facts = [
@@ -36,8 +47,36 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     { label: "Location", value: [project.location] },
   ];
 
+  const url = `${site.url}/work/${project.slug}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: `${project.name} ${medium}`,
+        description: project.body,
+        url,
+        image: `${url}/opengraph-image`,
+        keywords: project.tags.join(", "),
+        creator: { "@id": businessId },
+        sourceOrganization: { "@id": businessId },
+        about: { "@type": "Organization", name: project.client, url: project.href },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+          { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <SiteShell barAlwaysShown>
+      <JsonLd data={structuredData} />
       <main>
         <section className={`${gutter} pt-32 pb-14 lg:pt-40 lg:pb-20`}>
           <h1 className="motion-safe:animate-slant-wipe -ml-[0.04em] w-fit text-[clamp(2.75rem,5.6vw,6.5rem)] leading-none font-semibold tracking-[-0.05em] text-balance text-ink">
@@ -48,10 +87,17 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <p className="motion-safe:animate-settle max-w-[46ch] [--rise-delay:250ms] text-lg leading-relaxed text-pretty md:text-xl">{project.body}</p>
               <div className="motion-safe:animate-settle mt-8 [--rise-delay:340ms]">
                 <SlantPair
-                  links={[
-                    { href: project.href, label: "Open the website", tone: "dark" },
-                    { href: "/#contact", label: "Start a project", tone: "sand" },
-                  ]}
+                  links={
+                    project.href
+                      ? [
+                          { href: project.href, label: project.linkLabel ?? "Open the website", tone: "dark" },
+                          { href: "/#contact", label: "Start a project", tone: "sand" },
+                        ]
+                      : [
+                          { href: "/#contact", label: "Start a project", tone: "dark" },
+                          { href: "/#work", label: "See more work", tone: "sand" },
+                        ]
+                  }
                 />
               </div>
             </div>
@@ -81,31 +127,33 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <h2 data-reveal className="max-w-[24ch] text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl lg:text-[3.4vw]">
             {project.statement}
           </h2>
-          <div className="relative mt-12 pb-[12%] md:mt-20 md:pb-[6%]">
+          <div className={`relative mt-12 md:mt-20 ${project.mobile ? "pb-[12%] md:pb-[6%]" : ""}`}>
             <Image
               src={project.desktop}
-              alt={`${project.name} website homepage`}
+              alt={project.desktopAlt ?? `${project.name} website homepage`}
               preload
               data-reveal="grow"
-              sizes="(min-width: 768px) 76vw, 90vw"
-              className="h-auto w-full rounded-xl shadow-2xl ring-1 shadow-black/25 ring-white/15 md:w-[86%] md:rounded-2xl"
+              sizes={project.mobile ? "(min-width: 768px) 76vw, 90vw" : "90vw"}
+              className={`h-auto w-full rounded-xl shadow-2xl ring-1 shadow-black/25 ring-white/15 md:rounded-2xl ${project.mobile ? "md:w-[86%]" : ""}`}
             />
-            <Image
-              src={project.mobile}
-              alt={`${project.name} website on a phone`}
-              sizes="(min-width: 768px) 20vw, 27vw"
-              className="phone-drift absolute right-0 bottom-0 h-auto w-[28%] rounded-xl shadow-2xl ring-4 shadow-black/40 ring-neutral-800 md:w-[22%] md:rounded-3xl md:ring-6"
-            />
+            {project.mobile && (
+              <Image
+                src={project.mobile}
+                alt={project.mobileAlt ?? `${project.name} website on a phone`}
+                sizes="(min-width: 768px) 20vw, 27vw"
+                className="phone-drift absolute right-0 bottom-0 h-auto w-[28%] rounded-xl shadow-2xl ring-4 shadow-black/40 ring-neutral-800 md:w-[22%] md:rounded-3xl md:ring-6"
+              />
+            )}
           </div>
         </section>
 
-        <section aria-label="Selected sections of the website" className={`${gutter} py-20 lg:py-32`}>
+        <section aria-label={`Selected sections of the ${medium}`} className={`${gutter} py-20 lg:py-32`}>
           <div className="grid gap-x-5 gap-y-14 md:grid-cols-2 lg:gap-y-20">
             {project.shots.map((shot) => (
               <figure key={shot.title} data-reveal className={shot.wide ? "md:col-span-2" : ""}>
                 <Image
                   src={shot.image}
-                  alt={`${shot.title} on the ${project.name} website`}
+                  alt={`${shot.title} on the ${project.name} ${medium}`}
                   sizes={shot.wide ? "90vw" : "(min-width: 768px) 45vw, 90vw"}
                   className="aspect-[1.4] h-auto w-full rounded-xl object-cover object-top ring-1 ring-ink/10 md:rounded-2xl"
                 />

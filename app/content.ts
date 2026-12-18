@@ -1,3 +1,24 @@
+// Used by metadata, the sitemap and the structured data Google reads. Keep the name, address,
+// phone and hours identical to the Google Business Profile.
+export const site = {
+  url: "https://jaideecotech.com",
+  name: "Jaide Ecotech",
+  legalName: "Jaide Ecotech Pvt Ltd",
+  title: "Jaide Ecotech | Web, Software & AI Agency in Lucknow, India",
+  description:
+    "Jaide Ecotech is a design and technology studio in Lucknow building websites, custom software, CRM and ERP, branding, digital marketing and WhatsApp and AI automation.",
+  founder: "Devansh Saha",
+  googleBusiness: "https://share.google/NiFzXkyF73SJr0G7m",
+  hours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
+  address: {
+    street: "5/99 Vikas Khand, Gomti Nagar",
+    locality: "Lucknow",
+    region: "Uttar Pradesh",
+    postalCode: "226010",
+    country: "IN",
+  },
+};
+
 export const contact = {
   phone: "+91-9695660637",
   phoneHref: "tel:+919695660637",
@@ -69,6 +90,14 @@ export const caseStudies = {
   title: "Real work for real businesses.",
   items: [
     {
+      slug: "travways",
+      client: "Travways Tours",
+      meta: "India",
+      tags: ["Brand Management", "LinkedIn"],
+      body: "Brand management for a corporate travel and MICE company, running its founder's LinkedIn with regular posts on incentive travel, sales meets and corporate events.",
+      href: "https://www.linkedin.com/in/gaurav-arora-0589bb14/",
+    },
+    {
       slug: "sbac-law",
       client: "SBAC Law",
       meta: "India",
@@ -83,6 +112,14 @@ export const caseStudies = {
       tags: ["Portfolio Website", "Responsive Design"],
       body: "A portfolio website for a designer working across identity, systems and brand storytelling, with a project gallery and detailed case-study pages.",
       href: "https://someofriti.com/",
+    },
+    {
+      slug: "up-open-golf",
+      client: "UP Open Golf Tournament",
+      meta: "India",
+      tags: ["Event Branding", "Website", "Social Media", "Print"],
+      body: "Branding and a website for a three-day golf tournament at Lucknow Golf Club with Uttar Pradesh Tourism: social posts, posters, the prize night invitation, venue signage and the event brochure.",
+      href: "https://upopengolf.com/",
     },
     {
       slug: "eastbound-group",
