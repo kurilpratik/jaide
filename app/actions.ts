@@ -1,5 +1,7 @@
 "use server";
 
+import { after } from "next/server";
+import { emitPostHogLog, flushPostHogLogs, SeverityNumber } from "@/lib/posthog-logger";
 import { getDb } from "@/db";
 import { enquiries } from "@/db/schema";
 import { getStarted } from "./content";
@@ -24,6 +26,8 @@ export async function saveEnquiry(data: FormData): Promise<EnquiryResult> {
     !/^[^\s@]+@[^\s@]+$/.test(email) ||
     !getStarted.services.includes(service)
   ) {
+    emitPostHogLog(SeverityNumber.WARN, "Enquiry rejected by validation");
+    after(flushPostHogLogs);
     return "invalid";
   }
 
@@ -32,6 +36,8 @@ export async function saveEnquiry(data: FormData): Promise<EnquiryResult> {
   } catch (error) {
     // Drizzle's message includes the query parameters, so log only the cause.
     console.error("Could not save enquiry:", error instanceof Error ? (error.cause ?? error.name) : "unknown error");
+    emitPostHogLog(SeverityNumber.ERROR, "Enquiry could not be saved", { service });
+    after(flushPostHogLogs);
     return "failed";
   }
 
@@ -41,5 +47,7 @@ export async function saveEnquiry(data: FormData): Promise<EnquiryResult> {
   } catch (error) {
     console.error("Could not email enquiry:", error instanceof Error ? error.message : "unknown error");
   }
+  emitPostHogLog(SeverityNumber.INFO, "Enquiry saved", { service });
+  after(flushPostHogLogs);
   return "saved";
 }

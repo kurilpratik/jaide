@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useRef } from "react";
 import { contact, nav } from "./content";
 
@@ -108,6 +109,7 @@ export function SiteMenu({
                     <dd className="mt-0.5">
                       <a
                         href={d.href}
+                        onClick={() => posthog.capture("contact_link_clicked", { channel: d.label.toLowerCase() })}
                         {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="break-words underline-offset-4 hover:text-peach hover:underline"
                       >
@@ -119,7 +121,10 @@ export function SiteMenu({
               </dl>
               <Link
                 href="/#contact"
-                onClick={close}
+                onClick={() => {
+                  posthog.capture("consultation_cta_clicked", { location: "menu" });
+                  close();
+                }}
                 className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-medium text-ink transition hover:bg-peach hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Get a Free Consultation
