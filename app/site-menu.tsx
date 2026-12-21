@@ -90,9 +90,9 @@ export function SiteMenu({
                     <Link
                       href={l.href}
                       onClick={close}
-                      aria-current={active === l.href.slice(2) ? "true" : undefined}
+                      aria-current={active === l.href.replace(/^\/#?/, "") ? "true" : undefined}
                       style={{ transitionDelay: `0ms, 0ms, ${120 + i * 45}ms` }}
-                      className="block w-fit py-[0.06em] pr-4 text-[clamp(2.5rem,min(5vw,8.6vh),5.5rem)] leading-[1.12] font-semibold tracking-[-0.04em] transition-[color,opacity,translate] duration-[200ms,200ms,700ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[a:hover]/list:opacity-50 hover:text-peach hover:opacity-100! focus-visible:text-peach focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-8 focus-visible:outline-none aria-[current]:text-peach motion-reduce:transition-none starting:translate-y-full"
+                      className="block w-fit py-[0.06em] pr-4 text-[clamp(2.5rem,min(5vw,7.5vh),5.5rem)] leading-[1.12] font-semibold tracking-[-0.04em] transition-[color,opacity,translate] duration-[200ms,200ms,700ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[a:hover]/list:opacity-50 hover:text-peach hover:opacity-100! focus-visible:text-peach focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-8 focus-visible:outline-none aria-[current]:text-peach motion-reduce:transition-none starting:translate-y-full"
                     >
                       {l.label}
                     </Link>

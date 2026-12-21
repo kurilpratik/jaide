@@ -34,6 +34,7 @@ export const nav = [
   { label: "Who we are", href: "/#about" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Process", href: "/#process" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -316,6 +317,7 @@ export const footer = {
     { label: "Who we are", href: "/#about" },
     { label: "Pricing", href: "/#pricing" },
     { label: "How we work", href: "/#process" },
+    { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/#faq" },
   ],
   products: [
