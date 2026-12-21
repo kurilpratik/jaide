@@ -20,7 +20,10 @@ import {
   teamIntro,
 } from "./content";
 import { ClientLogos } from "./client-logos";
+import { PostFeature } from "./blog/post-links";
+import { posts } from "./blog/posts";
 import { ContactForm } from "./contact-form";
+import { Heading } from "./heading";
 import { SiteFooter } from "./site-footer";
 import { SiteShell } from "./site-shell";
 import { faqPage, JsonLd } from "./structured-data";
@@ -30,15 +33,6 @@ import { WorkGallery } from "./work-gallery";
 
 const gutter = "px-6 md:px-12 lg:px-[6vw]";
 const panel = `relative ${gutter} py-24 lg:py-32`;
-
-function Heading({ muted, strong, as: Tag = "h2" }: { muted: string; strong: string; as?: "h1" | "h2" }) {
-  return (
-    <Tag data-reveal className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-5xl">
-      <span className="block text-ghost">{muted}</span>
-      <span className="block text-ink">{strong}</span>
-    </Tag>
-  );
-}
 
 function Arrow() {
   return (
@@ -269,6 +263,18 @@ function Team() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function Blog() {
+  return (
+    <section id="blog" data-panel className={`${panel} flex flex-col gap-14`}>
+      <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <Heading muted="Before you build," strong="read this." />
+        <SlantButton href="/blog" label="Read all posts" tone="sand" />
+      </div>
+      <PostFeature posts={posts} />
     </section>
   );
 }
@@ -581,6 +587,7 @@ export default function Home() {
         <Pricing />
         <Process />
         <Team />
+        <Blog />
         <Faq />
         <Contact />
       </main>

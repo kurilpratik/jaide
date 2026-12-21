@@ -6,8 +6,11 @@ import { SiteMenu } from "./site-menu";
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-/* Pages without the hero wordmark pass `barAlwaysShown`, so the top bar is there from the start. */
-export function SiteShell({ children, barAlwaysShown = false }: { children: React.ReactNode; barAlwaysShown?: boolean }) {
+/* Pages without the hero wordmark pass `barAlwaysShown`, so the top bar is there from the start.
+   Pages with their own menu item pass its name as `page`, which marks it as current. */
+type Props = { children: React.ReactNode; barAlwaysShown?: boolean; page?: string };
+
+export function SiteShell({ children, barAlwaysShown = false, page }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
   // The top bar waits until a quarter of a screen has been scrolled, then stays for the rest of the visit.
@@ -60,7 +63,7 @@ export function SiteShell({ children, barAlwaysShown = false }: { children: Reac
     <>
       <div ref={root}>{children}</div>
 
-      <SiteMenu active={active} barShown={barShown} overWordmark={overWordmark} />
+      <SiteMenu active={page ?? active} barShown={barShown} overWordmark={overWordmark} />
     </>
   );
 }
