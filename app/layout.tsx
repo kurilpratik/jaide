@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Geist } from "next/font/google";
+import Script from "next/script";
 import { Agentation } from "agentation";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "./content";
@@ -63,6 +64,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={siteGraph} />
         {children}
         <Analytics />
+        <Script id="google-tag-init">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script id="google-tag" src="https://www.googletagmanager.com/gtm.js?id=GTM-WZSWGBLZ" />
         {process.env.NODE_ENV === "development" && <Agentation endpoint="http://localhost:4747" />}
       </body>
     </html>
