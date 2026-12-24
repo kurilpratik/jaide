@@ -51,11 +51,19 @@ export const tones = {
   },
 };
 
+/** Who writes the posts. Shown on each post and given to Google as the author. */
+export const author = {
+  name: "Pratik Kuril",
+  role: "CTO",
+  bio: "CTO at Jaide Ecotech, a website, software and AI automation company in Lucknow.",
+  linkedin: "https://www.linkedin.com/in/kurilpratik",
+};
+
 export const posts: Post[] = [
   {
     slug: "what-moves-the-price-of-a-website",
-    title: "What moves the price of a website",
-    summary: "Two websites can look alike and cost very different amounts. Four things explain most of the gap.",
+    title: "Website development cost in Lucknow",
+    summary: "What a website costs at our Lucknow studio, and the four things that explain most of the gap between quotes.",
     topic: "Websites",
     date: "2026-12-14",
     tone: "peach",

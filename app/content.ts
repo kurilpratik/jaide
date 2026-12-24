@@ -1,7 +1,8 @@
 // Used by metadata, the sitemap and the structured data Google reads. Keep the name, address,
 // phone and hours identical to the Google Business Profile.
 export const site = {
-  url: "https://jaideecotech.com",
+  // With www: the bare domain redirects here, so canonicals and the sitemap must match.
+  url: "https://www.jaideecotech.com",
   // Serves /brand-kit at its root. Keep in step with brandHost in next.config.ts.
   brandUrl: "https://brand.jaideecotech.com",
   name: "Jaide Ecotech",
@@ -43,7 +44,7 @@ export const nav = [
 
 export const hero = {
   lines: ["A studio for design", "and technology"],
-  tagline: "Crafting websites, software, brands, marketing and AI automation",
+  tagline: "Website design, software and AI automation company in Lucknow. We also design brands and run their marketing.",
   tags: ["Websites", "Digital Marketing", "AI Automation", "Custom Software"],
 };
 
