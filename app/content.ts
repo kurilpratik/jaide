@@ -320,7 +320,7 @@ export const footer = {
     { label: "Pricing", href: "/#pricing" },
     { label: "How we work", href: "/#process" },
     { label: "Blog", href: "/blog" },
-    { label: "Brand kit", href: "/brand-kit" },
+    { label: "Brand kit", href: site.brandUrl },
     { label: "FAQ", href: "/#faq" },
   ],
   products: [

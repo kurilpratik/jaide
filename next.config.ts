@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/brand-kit", has: onBrandHost, destination: "/", permanent: false },
       {
+        source: "/brand-kit",
+        has: [{ type: "host", value: "www.jaideecotech.com" }],
+        destination: `https://${brandHost}`,
+        permanent: false,
+      },
+      {
         source: "/:section(blog|work)/:path*",
         has: onBrandHost,
         destination: "https://www.jaideecotech.com/:section/:path*",
