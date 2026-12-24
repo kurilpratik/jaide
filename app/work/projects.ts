@@ -65,6 +65,8 @@ type Shot = {
 type ProjectPage = {
   /** Short name for the headline. */
   name: string;
+  /** What we did, for the page title in search results: "SBAC Law: Law firm website design". */
+  service: string;
   client: string;
   location: string;
   statement: string;
@@ -87,6 +89,7 @@ type ProjectPage = {
 const pages: Record<string, ProjectPage> = {
   "up-open-golf": {
     name: "UP Open Golf",
+    service: "Golf tournament branding and website",
     client: "UP Open Golf Tournament",
     location: "Lucknow, India",
     statement: "Championship greens and Lucknow's heritage, carried across every poster, post and standee.",
@@ -139,6 +142,7 @@ const pages: Record<string, ProjectPage> = {
   },
   "sbac-law": {
     name: "SBAC Law",
+    service: "Law firm website design",
     client: "SBAC Law",
     location: "New Delhi, India",
     statement: "A law firm that chooses its words carefully, on a website that does the same.",
@@ -179,6 +183,7 @@ const pages: Record<string, ProjectPage> = {
   },
   travways: {
     name: "Travways Tours",
+    service: "LinkedIn brand management",
     client: "Travways Tours",
     location: "India",
     statement: "Posts that start conversations with the people who plan corporate travel.",
@@ -227,6 +232,7 @@ const pages: Record<string, ProjectPage> = {
   },
   someofriti: {
     name: "someofriti",
+    service: "Designer portfolio website",
     client: "Riti Wig",
     location: "New Delhi, India",
     statement: "A black page, so the work brings all the colour.",
@@ -261,6 +267,7 @@ const pages: Record<string, ProjectPage> = {
   },
   "eastbound-group": {
     name: "Eastbound Group",
+    service: "Travel company website design",
     client: "Eastbound Group",
     location: "Gurgaon, India",
     statement: "Every destination, experience and service, laid out for the travel trade.",
@@ -295,6 +302,7 @@ const pages: Record<string, ProjectPage> = {
   },
   nestory: {
     name: "Nestory",
+    service: "Real estate website and social media",
     client: "Nestory Real Estate & Investment",
     location: "India",
     statement: "A property website that puts the paperwork before the price, and social posts that bring buyers and sellers to it.",
@@ -357,6 +365,7 @@ const pages: Record<string, ProjectPage> = {
   },
   "training-world": {
     name: "Training World",
+    service: "Fitness studio website design",
     client: "Training World",
     location: "New Delhi, India",
     statement: "No mirrors, no loud music, no crowd. The website is just as direct.",

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  const title = `${project.name} case study`;
+  const title = `${project.name}: ${project.service}`;
   const url = `/work/${project.slug}`;
   return {
     title,

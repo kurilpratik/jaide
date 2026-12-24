@@ -7,7 +7,7 @@ import { SiteShell } from "../../site-shell";
 import { SlantPair } from "../../slant-pair";
 import { businessId, JsonLd } from "../../structured-data";
 import { PostRows } from "../post-links";
-import { formatDate, posts, readingTime, sectionId, tones } from "../posts";
+import { author, formatDate, posts, readingTime, sectionId, tones } from "../posts";
 
 const gutter = "px-6 md:px-12 lg:px-[6vw]";
 
@@ -27,8 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title,
     description,
+    authors: [{ name: author.name, url: author.linkedin }],
     alternates: { canonical: url },
-    openGraph: { type: "article", locale: "en_IN", url, siteName: site.name, title, description, publishedTime: post.date, section: post.topic },
+    openGraph: { type: "article", locale: "en_IN", url, siteName: site.name, title, description, publishedTime: post.date, authors: [author.linkedin], section: post.topic },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -42,6 +43,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const more = [...posts.slice(index + 1), ...posts.slice(0, index)].slice(0, 2);
 
   const facts = [
+    { label: "Author", value: author.name },
     { label: "Topic", value: post.topic },
     { label: "Published", value: <time dateTime={post.date}>{formatDate(post.date)}</time> },
     { label: "Length", value: readingTime(post) },
@@ -62,7 +64,15 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         datePublished: post.date,
         articleSection: post.topic,
         inLanguage: "en-IN",
-        author: { "@id": businessId },
+        author: {
+          "@type": "Person",
+          name: author.name,
+          jobTitle: author.role,
+          description: author.bio,
+          url: author.linkedin,
+          sameAs: author.linkedin,
+          worksFor: { "@id": businessId },
+        },
         publisher: { "@id": businessId },
       },
       {
@@ -145,6 +155,19 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 </section>
               ))}
               <div className="mt-16 border-t border-line pt-10">
+                <p className="text-sm text-muted">Written by</p>
+                <p className="mt-1 font-medium text-ink">{author.name}</p>
+                <p className="mt-1 text-base">{author.bio}</p>
+                <a
+                  href={author.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-2.5 text-base font-medium text-ink underline underline-offset-4 hover:text-terracotta-600"
+                >
+                  {author.name} on LinkedIn
+                </a>
+              </div>
+              <div className="mt-10 border-t border-line pt-10">
                 <p className="text-2xl leading-tight font-semibold tracking-[-0.03em] text-balance text-ink">
                   Planning something like this? Tell us what you need.
                 </p>

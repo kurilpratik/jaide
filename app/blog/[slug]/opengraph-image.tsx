@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           </div>
           <div style={{ marginTop: 14, maxWidth: 940, fontSize: 84, fontWeight: 600, letterSpacing: -4, lineHeight: 1 }}>{post.title}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 22 }}>{`${site.url.replace("https://", "")}/blog`}</div>
+        <div style={{ display: "flex", fontSize: 22 }}>{`${site.url.replace("https://www.", "")}/blog`}</div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 18, background: colors.footerGradient }} />
       </div>
     ),

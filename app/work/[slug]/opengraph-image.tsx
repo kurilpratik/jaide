@@ -50,7 +50,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 22, opacity: 0.7 }}>{site.url.replace("https://", "")}</div>
+          <div style={{ display: "flex", fontSize: 22, opacity: 0.7 }}>{site.url.replace("https://www.", "")}</div>
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 18, background: colors.footerGradient }} />
       </div>
