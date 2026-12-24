@@ -20,7 +20,7 @@ function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
+function LinkGroup({ title, links, home = "" }: { title: string; links: FooterLink[]; home?: string }) {
   return (
     <div>
       <Tag>{title}</Tag>
@@ -28,7 +28,7 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
         {links.map((l) => (
           <li key={l.label}>
             <Link
-              href={l.href}
+              href={l.href.startsWith("/") ? home + l.href : l.href}
               {...external(l.href)}
               className="inline-block py-1.5 text-ink underline-offset-4 hover:text-terracotta-600 hover:underline"
             >
@@ -41,7 +41,8 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   );
 }
 
-export function SiteFooter() {
+/* `home` is the main site's address, for a page served from another domain. */
+export function SiteFooter({ home }: { home?: string }) {
   return (
     <footer
       id="footer"
@@ -51,11 +52,11 @@ export function SiteFooter() {
       <div data-reveal="grow" className="flex flex-col justify-between gap-14 rounded-3xl bg-white p-6 md:p-10">
         <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_auto] lg:gap-x-6 xl:gap-x-10">
           <div className="space-y-8">
-            <LinkGroup title="Company" links={footer.company} />
+            <LinkGroup title="Company" links={footer.company} home={home} />
           </div>
-          <LinkGroup title="Services" links={footer.offerings.map((label) => ({ label, href: "/#services" }))} />
+          <LinkGroup title="Services" links={footer.offerings.map((label) => ({ label, href: "/#services" }))} home={home} />
           <div className="space-y-8">
-            <LinkGroup title="Products" links={footer.products} />
+            <LinkGroup title="Products" links={footer.products} home={home} />
             <LinkGroup
               title="Contact"
               links={[

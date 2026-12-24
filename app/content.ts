@@ -2,6 +2,8 @@
 // phone and hours identical to the Google Business Profile.
 export const site = {
   url: "https://jaideecotech.com",
+  // Serves /brand-kit at its root. Keep in step with brandHost in next.config.ts.
+  brandUrl: "https://brand.jaideecotech.com",
   name: "Jaide Ecotech",
   legalName: "Jaide Ecotech Pvt Ltd",
   title: "Jaide Ecotech | Web, Software & AI Agency in Lucknow, India",
@@ -318,6 +320,7 @@ export const footer = {
     { label: "Pricing", href: "/#pricing" },
     { label: "How we work", href: "/#process" },
     { label: "Blog", href: "/blog" },
+    { label: "Brand kit", href: "/brand-kit" },
     { label: "FAQ", href: "/#faq" },
   ],
   products: [
