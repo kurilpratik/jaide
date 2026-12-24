@@ -23,10 +23,12 @@ export function SiteMenu({
   active,
   barShown,
   overWordmark,
+  home = "",
 }: {
   active: string;
   barShown: boolean;
   overWordmark: boolean;
+  home?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
@@ -37,7 +39,7 @@ export function SiteMenu({
         className={`${bar} pointer-events-none fixed inset-x-0 top-4 z-40 px-6 transition-[opacity,visibility] duration-300 md:px-12 lg:px-[6vw] ${barShown ? "" : "invisible opacity-0"}`}
       >
         <Link
-          href="/#top"
+          href={`${home}/#top`}
           aria-label="Jaide Ecotech, back to top"
           className={`pointer-events-auto flex h-11 items-center rounded-full px-4 text-ink transition-[color,background-color,translate] duration-300 ${overWordmark ? "max-md:-translate-x-4 max-md:text-white md:bg-white/90 md:backdrop-blur-md" : "bg-white/90 backdrop-blur-md"}`}
         >
@@ -88,7 +90,7 @@ export function SiteMenu({
                 {nav.map((l, i) => (
                   <li key={l.href} className="overflow-hidden">
                     <Link
-                      href={l.href}
+                      href={home + l.href}
                       onClick={close}
                       aria-current={active === l.href.replace(/^\/#?/, "") ? "true" : undefined}
                       style={{ transitionDelay: `0ms, 0ms, ${120 + i * 45}ms` }}
@@ -120,7 +122,7 @@ export function SiteMenu({
                 ))}
               </dl>
               <Link
-                href="/#contact"
+                href={`${home}/#contact`}
                 onClick={() => {
                   posthog.capture("consultation_cta_clicked", { location: "menu" });
                   close();
